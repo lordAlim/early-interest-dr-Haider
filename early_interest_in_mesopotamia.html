@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>منصة دراسة وامتحان: Early Interest in Mesopotamia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --text: #1A202C;
+      --muted: #5A6577;
+      --primary: #0F4C5C;
+      --primary-soft: rgba(15, 76, 92, 0.10);
+      --primary-contrast: #FFFFFF;
+      --gold: #B47B2B;
+      --gold-soft: rgba(180, 123, 43, 0.14);
+      --border: #E7E2D8;
+      --ok: #1E7E4E;
+      --ok-soft: rgba(30, 126, 78, 0.12);
+      --err: #C0392B;
+      --err-soft: rgba(192, 57, 43, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --tap-underline: rgba(15, 76, 92, 0.38);
+      --font-ar: 'Tajawal', system-ui, -apple-system, sans-serif;
+      --font-en: 'Source Serif 4', Georgia, serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E141B;
+      --surface: #17202B;
+      --surface-soft: #1F2B38;
+      --text: #EDF2F7;
+      --muted: #9AA9BC;
+      --primary: #2DD4BF;
+      --primary-soft: rgba(45, 212, 191, 0.15);
+      --primary-contrast: #08151A;
+      --gold: #E2B05B;
+      --gold-soft: rgba(226, 176, 91, 0.16);
+      --border: #283647;
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.15);
+      --err: #F87171;
+      --err-soft: rgba(248, 113, 113, 0.15);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+      --tap-underline: rgba(45, 212, 191, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ar);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    body.audio-open,
+    body.word-open {
+      padding-bottom: calc(126px + env(safe-area-inset-bottom));
+    }
+
+    .en-serif {
+      font-family: var(--font-en);
+    }
+
+    /* =========================================
+       LAYOUT & CONTAINER
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================
+       HEADER & BRANDING
+       ========================================= */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      flex: 1 1 260px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .brand-title .en-title {
+      font-family: var(--font-en);
+      color: var(--primary);
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .brand-credit {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Countdown Pill */
+    .countdown-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    .countdown-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .countdown-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .cd-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================
+       NAVIGATION TABS
+       ========================================= */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-ar);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 18px 0 48px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================
+       READER TOOLBAR & CONTROLS
+       ========================================= */
+    .reader-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented control: ONLY 2 options (both / en) */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .pill.word-mode-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill.cheat-pill {
+      background: var(--gold-soft);
+      border-color: rgba(180, 123, 43, 0.35);
+      color: var(--text);
+    }
+
+    .toolbar-search {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px 8px 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    .progress-summary {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Section Filters */
+    .section-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Tap-a-Word Mode Active Banner */
+    .tap-mode-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .tap-mode-banner.show {
+      display: flex;
+    }
+
+    .tap-mode-stop {
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-contrast);
+      font-family: var(--font-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* =========================================
+       READER CARDS & SECTION HEADERS
+       ========================================= */
+    .section-banner {
+      margin: 22px 0 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner .sec-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 2px;
+    }
+
+    .section-banner .sec-ar {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-card.is-read {
+      border-right: 4px solid var(--ok);
+    }
+
+    .item-card.is-playing {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .item-card.is-conclusion {
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 45%);
+      border-color: rgba(180, 123, 43, 0.45);
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .item-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .badge-conclusion {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn.playing {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .icon-btn.read-done {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .en-content {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: clamp(1.02rem, 2.2vw, 1.12rem);
+      line-height: 1.78;
+      color: var(--text);
+      margin: 0;
+      word-wrap: break-word;
+    }
+
+    .ar-content {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    body.mode-en .ar-content {
+      display: none;
+    }
+
+    /* Highlighted Terms & Dates */
+    .hl-term {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 5px;
+      padding: 0 3px;
+      font-weight: 600;
+    }
+
+    .hl-date {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 5px;
+      padding: 0 3px;
+      font-weight: 700;
+    }
+
+    /* Tap-a-Word tokens */
+    .w-tap {
+      border-bottom: 1.5px dotted var(--tap-underline);
+      border-radius: 5px;
+      padding: 0 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .w-tap.w-active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-bottom-color: transparent;
+    }
+
+    /* Hover rules only for fine pointers to prevent sticky hover on touch */
+    @media (hover: hover) and (pointer: fine) {
+      .theme-btn:hover,
+      .pill:hover,
+      .icon-btn:hover,
+      .filter-chip:hover {
+        border-color: var(--primary);
+      }
+      .w-tap:hover {
+        background: var(--primary-soft);
+      }
+      .w-tap.w-active:hover {
+        background: var(--primary);
+        color: var(--primary-contrast);
+      }
+      .word-chip:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+      }
+    }
+
+    /* =========================================
+       EXAM SIMULATOR (3-STATE MCQ)
+       ========================================= */
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-title {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .exam-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .setup-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .setup-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .setup-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: var(--primary-contrast);
+      font-family: var(--font-ar);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .exam-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+    }
+
+    .exam-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: clamp(1.08rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 0 0 8px;
+    }
+
+    .q-ar {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .opts-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .opt-btn .opt-ar {
+      display: block;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-ar);
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .opt-btn.selected-correct,
+    .opt-btn.reveal-correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+
+    .opt-btn.selected-wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+    }
+
+    .exp-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border-right: 4px solid var(--gold);
+      font-size: 0.92rem;
+    }
+
+    .exp-box.show {
+      display: block;
+    }
+
+    .exam-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      border: 4px solid var(--primary);
+      font-weight: 800;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--bg);
+    }
+
+    /* =========================================
+       BOTTOM STICKY BARS (MUTUALLY EXCLUSIVE)
+       ========================================= */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: none;
+    }
+
+    .sticky-bar.show {
+      display: block;
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sticky-info {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .sticky-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sticky-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .bar-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .speed-btn {
+      min-height: 40px;
+      padding: 4px 11px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .speed-btn.active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .close-x {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================
+       MODALS (CHEAT SHEET & QUICK WORD PRONOUNCER)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 18px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cheat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .cheat-list li {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .word-modal-tip {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      line-height: 1.6;
+    }
+
+    .word-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      direction: ltr;
+      text-align: left;
+      outline: none;
+    }
+
+    .word-input:focus {
+      border-color: var(--primary);
+    }
+
+    .word-modal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .word-chips-title {
+      margin: 18px 0 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .word-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .word-chip {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.88rem;
+      font-weight: 600;
+      direction: ltr;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+
+    .word-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .site-footer strong {
+      display: block;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-block">
+          <h1 class="brand-title">
+            منصة دراسة وامتحان:
+            <span class="en-title">Early Interest in Mesopotamia</span>
+          </h1>
+          <p class="brand-credit">🎓 علي ماجد — ممثل قسم الآثار القديمة والأنثروبولوجيا</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-btn" id="btnThemeToggle" aria-label="تبديل المظهر">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">داكن</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="countdown-bar">
+        <span class="countdown-label">⏳ الوقت المتبقي للامتحان (30 ديسمبر 2026 — 8:30 صباحاً):</span>
+        <div class="countdown-timer" id="countdownTimer" aria-live="polite">
+          <span class="cd-box" id="cdDays">00d</span>
+          <span class="cd-box" id="cdHours">00h</span>
+          <span class="cd-box" id="cdMins">00m</span>
+          <span class="cd-box" id="cdSecs">00s</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtnReader" role="tab" aria-selected="true">📖 قراءة وترجمة الملزمة</button>
+        <button type="button" class="tab-btn" id="tabBtnExam" role="tab" aria-selected="false">📝 امتحان MCQ الشامل (60 سؤال)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container">
+
+    <!-- READER TAB -->
+    <section id="tabReader" class="tab-panel active" role="tabpanel">
+      <div class="reader-toolbar">
+        <div class="toolbar-top">
+          <!-- Display mode segmented control: EXACTLY 2 buttons -->
+          <div class="segmented" role="group" aria-label="وضع العرض">
+            <button type="button" class="seg-btn active" data-display="both">إنكليزي + عربي</button>
+            <button type="button" class="seg-btn" data-display="en">إنكليزي فقط</button>
+          </div>
+
+          <button type="button" class="pill" id="btnHighlight">✨ إبراز الكلمات المهمة</button>
+          <button type="button" class="pill word-mode-pill" id="btnTapWordToggle">👆 لمس الكلمة للفظ</button>
+          <button type="button" class="pill" id="btnOpenWordModal">🔤 لفظ أي كلمة</button>
+          <button type="button" class="pill cheat-pill" id="btnOpenCheat">📌 ملخص سريع قبل الامتحان (التواريخ والأسماء)</button>
+        </div>
+
+        <div class="toolbar-search">
+          <div class="search-input-wrap">
+            <input type="search" id="searchInput" class="search-input" placeholder="ابحث داخل الملزمة (عربي أو إنكليزي)..." />
+            <button type="button" id="searchClear" class="search-clear" aria-label="مسح البحث">✕</button>
+          </div>
+          <span class="progress-summary" id="readProgress">المقروء: 0 / 29</span>
+        </div>
+
+        <div class="section-filters" id="sectionFilters">
+          <button type="button" class="filter-chip active" data-sec="ALL">الكل (29)</button>
+          <button type="button" class="filter-chip" data-sec="I">أولاً (1–7)</button>
+          <button type="button" class="filter-chip" data-sec="II">ثانياً (8–14)</button>
+          <button type="button" class="filter-chip" data-sec="III">ثالثاً (15–24)</button>
+          <button type="button" class="filter-chip" data-sec="IV">رابعاً (25–29)</button>
+        </div>
+
+        <!-- Tap-a-Word Mode Banner -->
+        <div class="tap-mode-banner" id="tapModeBanner">
+          <span>وضع لفظ الكلمة مفعّل — اضغط على أي كلمة إنكليزية بالملزمة لسماع لفظها فقط</span>
+          <button type="button" class="tap-mode-stop" id="btnTapModeStop">إيقاف</button>
+        </div>
+      </div>
+
+      <div id="readerList"></div>
+    </section>
+
+    <!-- EXAM TAB -->
+    <section id="tabExam" class="tab-panel" role="tabpanel">
+      <!-- State 1: Setup -->
+      <div id="examSetup" class="exam-card">
+        <h2 class="exam-title">📝 محاكي امتحان MCQ الشامل (60 سؤال)</h2>
+        <p class="exam-sub">اختر القسم وطريقة التصحيح ثم ابدأ الامتحان. تُحفظ إجاباتك الخاطئة تلقائياً لمراجعتها لاحقاً.</p>
+
+        <div class="setup-grid">
+          <div class="setup-box">
+            <label class="setup-label" for="examSection">نطاق الأسئلة</label>
+            <select id="examSection" class="setup-select">
+              <option value="ALL">جميع الأقسام (60 سؤال)</option>
+              <option value="I">القسم الأول (15 سؤال)</option>
+              <option value="II">القسم الثاني (15 سؤال)</option>
+              <option value="III">القسم الثالث (19 سؤال)</option>
+              <option value="IV">القسم الرابع (11 سؤال)</option>
+              <option value="WRONG">مراجعة أخطائي السابقة</option>
+            </select>
+          </div>
+          <div class="setup-box">
+            <label class="setup-label" for="examCount">عدد الأسئلة</label>
+            <select id="examCount" class="setup-select">
+              <option value="ALL">الكل</option>
+              <option value="10">10 أسئلة</option>
+              <option value="20">20 سؤال</option>
+              <option value="30">30 سؤال</option>
+            </select>
+          </div>
+          <div class="setup-box">
+            <span class="setup-label">خيارات العرض</span>
+            <div class="toggle-row">
+              <span>إظهار الترجمة العربية</span>
+              <input type="checkbox" id="chkExamAr" checked />
+            </div>
+            <div class="toggle-row">
+              <span>تصحيح فوري بعد كل سؤال</span>
+              <input type="checkbox" id="chkInstantFeedback" checked />
+            </div>
+            <div class="toggle-row">
+              <span>ترتيب عشوائي للأسئلة</span>
+              <input type="checkbox" id="chkShuffle" />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="primary-btn" id="btnStartExam">🚀 ابدأ الامتحان</button>
+          <button type="button" class="secondary-btn" id="btnClearWrong">🗑️ مسح بنك الأخطاء (<span id="wrongCountBadge">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- State 2: Active Quiz -->
+      <div id="examActive" class="exam-card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge-num" id="examCounter">سؤال 1 / 60</span>
+          <button type="button" class="secondary-btn" id="btnQuitExam" style="min-height:38px; padding:4px 12px; font-size:0.84rem;">إنهاء والعودة</button>
+        </div>
+        <div class="exam-progress-bar">
+          <div class="exam-progress-fill" id="examProgressFill"></div>
+        </div>
+
+        <p class="q-en" id="qTextEn"></p>
+        <p class="q-ar" id="qTextAr"></p>
+
+        <div class="opts-list" id="qOptions"></div>
+        <div class="exp-box" id="qExp"></div>
+
+        <div class="exam-nav-row">
+          <button type="button" class="secondary-btn" id="btnPrevQ">السابق</button>
+          <button type="button" class="primary-btn" id="btnNextQ">التالي</button>
+        </div>
+      </div>
+
+      <!-- State 3: Results -->
+      <div id="examResults" class="exam-card" style="display:none;">
+        <div style="text-align:center;">
+          <div class="score-circle">
+            <span id="resPercent">0%</span>
+            <span style="font-size:0.78rem; color:var(--muted);" id="resFraction">0/0</span>
+          </div>
+          <h2 class="exam-title" id="resHeading">نتيجة الامتحان</h2>
+          <p class="exam-sub" id="resSub"></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;">
+            <button type="button" class="primary-btn" id="btnRetryExam">إعادة الامتحان</button>
+            <button type="button" class="secondary-btn" id="btnReviewWrongOnly">مراجعة الأخطاء فقط</button>
+            <button type="button" class="secondary-btn" id="btnBackToSetup">العودة للإعدادات</button>
+          </div>
+        </div>
+        <div id="resReviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= STICKY PARAGRAPH AUDIO BAR ================= -->
+  <div id="audioBar" class="sticky-bar" aria-live="polite">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <div class="sticky-label">قراءة الفقرة (إنكليزي فقط)</div>
+        <div class="sticky-text en-serif" id="audioBarTitle">—</div>
+      </div>
+      <div class="sticky-controls">
+        <button type="button" class="bar-btn primary" id="btnAudioPlayPause">⏸ إيقاف مؤقت</button>
+        <div class="speed-group" role="group" aria-label="سرعة القراءة">
+          <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
+          <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+          <button type="button" class="speed-btn active" data-speed="1">طبيعية</button>
+        </div>
+        <button type="button" class="close-x" id="btnAudioClose" aria-label="إغلاق مشغل الصوت">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY SINGLE-WORD / SELECTION BAR ================= -->
+  <div id="wordBar" class="sticky-bar" aria-live="polite">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <div class="sticky-label" id="wordBarLabel">لفظ الكلمة:</div>
+        <div class="sticky-text en-serif" id="wordBarText" dir="ltr">—</div>
+      </div>
+      <div class="sticky-controls">
+        <button type="button" class="bar-btn primary" id="btnWordSpeak">🔊 لفظ المحدد</button>
+        <div class="speed-group" role="group" aria-label="سرعة لفظ الكلمة">
+          <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
+          <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+          <button type="button" class="speed-btn active" data-speed="1">طبيعية</button>
+        </div>
+        <button type="button" class="close-x" id="btnWordClose" aria-label="إغلاق شريط لفظ الكلمة">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHEAT SHEET MODAL ================= -->
+  <div id="cheatModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="cheatModalTitle">📌 ملخص سريع قبل الامتحان (التواريخ والأسماء)</h2>
+        <button type="button" class="close-x" id="btnCloseCheat" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="cheat-list" id="cheatList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK WORD PRONOUNCER MODAL ================= -->
+  <div id="wordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wordModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="wordModalTitle">🔤 لفظ كلمة أو اسم محدد</h2>
+        <button type="button" class="close-x" id="btnCloseWordModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="word-modal-tip">
+          اكتب أو الصق أي كلمة إنكليزية لسماع لفظها، أو استخدم زر «لمس الكلمة للفظ» واضغط على أي كلمة مباشرة داخل الملزمة (أو حدّد أي كلمة مطوّلاً باللمس).
+        </p>
+        <input type="text" id="wordInput" class="word-input" dir="ltr" placeholder="مثال: cuneiform, Sardanapalus, Nineveh" />
+        <div class="word-modal-row">
+          <button type="button" class="primary-btn" id="btnModalSpeakWord">🔊 اسمع اللفظ</button>
+          <div class="speed-group" role="group" aria-label="سرعة اللفظ">
+            <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
+            <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-btn active" data-speed="1">طبيعية</button>
+          </div>
+          <button type="button" class="pill word-mode-pill" id="btnModalTapWordToggle">👆 وضع لمس الكلمة للفظ</button>
+        </div>
+
+        <h3 class="word-chips-title">أصعب أسماء ومصطلحات الملزمة (اضغط للفظ المباشر):</h3>
+        <div class="word-chips-grid" id="wordChipsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div>منصة دراسة وامتحان: Early Interest in Mesopotamia</div>
+    <strong>علي ماجد — ممثل قسم الآثار القديمة والأنثروبولوجيا</strong>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. SAFE STORAGE
+         ========================================= */
+      const STORAGE_KEY = 'meso_ali_majid_v6';
+      const SafeStorage = {
+        get() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch (e) {
+            return {};
+          }
+        },
+        set(obj) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          } catch (e) {
+            /* ignore storage quota/privacy errors */
+          }
+        }
+      };
+
+      /* =========================================
+         2. VERBATIM DATA (SECTIONS, ITEMS, TERMS, CHEAT, MCQS)
+         ========================================= */
+      const SECTIONS = {
+        I: { en: 'I. Early Interest in Mesopotamia', ar: 'أولاً: الاهتمام المبكر ببلاد الرافدين' },
+        II: { en: 'II. The Image of Mesopotamia in European Art and Thought', ar: 'ثانياً: صورة بلاد الرافدين في الفن والفكر الأوروبي' },
+        III: { en: 'III. The Beginnings of Archaeology in Mesopotamia', ar: 'ثالثاً: بدايات علم الآثار في بلاد الرافدين' },
+        IV: { en: 'IV. Photography and Its Relationship with Archaeology', ar: 'رابعاً: التصوير الفوتوغرافي وعلاقته بعلم الآثار' }
+      };
+
+      const ITEMS = [
+        { id: 1, sec: 'I', en: `Nineveh and Babylon were not unknown to local inhabitants before the arrival of European explorers. Many cities retained their ancient names, and their locations remained known and familiar to local populations.`, ar: `لم تكن نينوى وبابل مجهولتين لدى السكان المحليين قبل وصول المستكشفين الأوروبيين؛ فقد احتفظت مدن كثيرة بأسمائها القديمة، وظلت مواقعها معروفة ومألوفة لدى السكان المحليين.` },
+        { id: 2, sec: 'I', en: `Herodotus, the Greek historian of the fifth century BC, described the monuments of Babylon and Babylonia in his work The Histories. Earlier Greek writers also discussed the history of Babylon and Assyria.`, ar: `وصف المؤرخ الإغريقي هيرودوت في القرن الخامس قبل الميلاد آثار بابل وبلاد بابل في كتابه «التواريخ»، كما تناول كتّاب إغريق أقدم منه تاريخ بابل وآشور.` },
+        { id: 3, sec: 'I', en: `Arab and Persian writers visited Babylon and wrote about it. Among them was Ibn Hawqal in the tenth century AD. Between the tenth and fourteenth centuries, Ibn Jubayr, Abu al-Fida, al-Masudi, al-Muqaddasi, and other scholars described the sites of Nineveh and Babylon.`, ar: `زار كتّاب عرب وفرس بابل وكتبوا عنها، ومن بينهم ابن حوقل في القرن العاشر الميلادي. وبين القرنين العاشر والرابع عشر، وصف ابن جبير وأبو الفداء والمسعودي والمقدسي وعلماء آخرون موقعَي نينوى وبابل.` },
+        { id: 4, sec: 'I', en: `Benjamin of Tudela, a Spanish traveller, visited Babylon in the twelfth century and reported that the ruins of Nebuchadnezzar's palace were still visible.`, ar: `زار الرحالة الإسباني بنيامين التطيلي بابل في القرن الثاني عشر الميلادي، وذكر أن أطلال قصر نبوخذنصر كانت لا تزال ظاهرة للعيان.` },
+        { id: 5, sec: 'I', en: `In the seventeenth century, Pietro della Valle and other European travelers expressed their astonishment at the continued use of ancient place names and the local population's knowledge of their locations.`, ar: `في القرن السابع عشر، عبّر بييترو ديلا فاليه وغيره من الرحالة الأوروبيين عن دهشتهم من استمرار استخدام أسماء الأماكن القديمة ومعرفة السكان المحليين بمواقعها.` },
+        { id: 6, sec: 'I', en: `In 1765, Carsten Niebuhr identified the location of Nineveh based on information provided by local inhabitants, who referred to it as "Ninua". He also noted that the surrounding region of Babylon was known as the "Land of Babylon". Earlier, in 1748, Jean Otter, a French scholar of Arabic, had written about Mosul and Nineveh, drawing on the accounts of Arab geographers.`, ar: `في عام 1765، حدّد كارستن نيبور موقع نينوى استناداً إلى معلومات قدّمها السكان المحليون الذين كانوا يشيرون إليها باسم «نينوا»، كما لاحظ أن المنطقة المحيطة ببابل كانت تُعرف باسم «أرض بابل». وقبل ذلك، في عام 1748، كتب جان أوتر — وهو باحث فرنسي في اللغة العربية — عن الموصل ونينوى معتمداً على روايات الجغرافيين العرب.` },
+        { id: 7, sec: 'I', isConclusion: true, en: `Now we can conclude that our knowledge of Mesopotamian history developed through an interaction between Arabic and Persian scholarship and later European studies. European explorations did not mark the beginning of the region's awareness of its own past.`, ar: `خلاصة: يمكننا الاستنتاج أن معرفتنا بتاريخ بلاد الرافدين تطوّرت من خلال تفاعل بين الدراسات العربية والفارسية والدراسات الأوروبية اللاحقة، ولم تكن الاستكشافات الأوروبية هي بداية وعي المنطقة بماضيها.` },
+        { id: 8, sec: 'II', en: `Before the nineteenth century, much of the Western perception of Mesopotamian history was based on mythical narratives and biblical accounts.`, ar: `قبل القرن التاسع عشر، كان جانب كبير من التصوّر الغربي لتاريخ بلاد الرافدين قائماً على الروايات الأسطورية والقصص التوراتية.` },
+        { id: 9, sec: 'II', en: `Pieter Bruegel the Elder's painting The Tower of Babel (1563) depicted a massive spiral-shaped tower, presenting Babylon as a symbol of human ambition and arrogance and the collapse that might follow.`, ar: `صوّرت لوحة بيتر بروغل الأكبر «برج بابل» (1563) برجاً حلزونياً ضخماً، وقدّمت بابل بوصفها رمزاً للطموح والغرور البشري والانهيار الذي قد يعقبه.` },
+        { id: 10, sec: 'II', en: `Some European representations of the Tower of Babel may have been influenced by the minaret of the Great Mosque of Samarra, built in the ninth century AD. Its Abbasid design is itself believed to have drawn inspiration from ancient ziggurats.`, ar: `ربما تأثرت بعض التصويرات الأوروبية لبرج بابل بمئذنة الجامع الكبير في سامراء التي بُنيت في القرن التاسع الميلادي، ويُعتقد أن تصميمها العباسي نفسه استُلهم من الزقورات القديمة.` },
+        { id: 11, sec: 'II', en: `During the nineteenth century, German thinkers such as Hegel and Herder incorporated Mesopotamia into broader narratives of world history and regarded it as one of the cradles of civilisation.`, ar: `خلال القرن التاسع عشر، أدمج مفكرون ألمان مثل هيغل وهيردر بلاد الرافدين ضمن السرديات الأوسع لتاريخ العالم، وعدّوها أحد مهود الحضارة.` },
+        { id: 12, sec: 'II', en: `Hegel considered the symbol to represent the beginning of art, arguing that Eastern art passed through various stages and transformations before reaching the classical form.`, ar: `عدّ هيغل الرمزَ يمثل بداية الفن، وذهب إلى أن الفن الشرقي مرّ بمراحل وتحولات متعددة قبل الوصول إلى الشكل الكلاسيكي.` },
+        { id: 13, sec: 'II', en: `Eugène Delacroix's painting The Death of Sardanapalus (1827) was based on classical accounts and Lord Byron's tragedy Sardanapalus (1821), rather than on accurate archaeological knowledge of the Assyrians.`, ar: `اعتمدت لوحة أوجين ديلاكروا «موت سردنابالوس» (1827) على الروايات الكلاسيكية ومسرحية اللورد بايرون المأساوية «سردنابالوس» (1821)، لا على معرفة أثرية دقيقة بالآشوريين.` },
+        { id: 14, sec: 'II', en: `John Martin explored the themes of the fall of Nineveh and the fall of Babylon. One of his works was The Fall of Babylon (1819). These paintings preceded archaeological excavations, and their imaginative representations drew on Roman and Indian models and earlier works of art.`, ar: `تناول جون مارتن موضوعَي سقوط نينوى وسقوط بابل، ومن أعماله «سقوط بابل» (1819). وقد سبقت هذه اللوحات التنقيبات الأثرية، واستندت تصوّراتها الخيالية إلى نماذج رومانية وهندية وأعمال فنية سابقة.` },
+        { id: 15, sec: 'III', en: `The growing European interest in Mesopotamian antiquities was closely associated with the expansion of European political and economic influence in the region. The British East India Company's offices were established in Basra in 1763 and in Baghdad in 1798.`, ar: `ارتبط الاهتمام الأوروبي المتزايد بآثار بلاد الرافدين ارتباطاً وثيقاً بتوسّع النفوذ السياسي والاقتصادي الأوروبي في المنطقة؛ فقد أُنشئت مكاتب شركة الهند الشرقية البريطانية في البصرة عام 1763 وفي بغداد عام 1798.` },
+        { id: 16, sec: 'III', en: `Claudius James Rich was among the first Europeans to explore the ruins of Mesopotamia and publish drawings of some sculptures and seals. He published Memoir on the Ruins of Babylon, followed by Second Memoir on Babylon in 1818.`, ar: `كان كلوديوس جيمس ريتش من أوائل الأوروبيين الذين استكشفوا أطلال بلاد الرافدين ونشروا رسوماً لبعض المنحوتات والأختام، وقد نشر «مذكرة عن أطلال بابل» تلتها «المذكرة الثانية عن بابل» عام 1818.` },
+        { id: 17, sec: 'III', en: `By 1840, Georg Friedrich Grotefend and Henry Rawlinson had made significant contributions to the decipherment of cuneiform writing, a writing system that had been used in the ancient Near East for approximately three thousand years.`, ar: `بحلول عام 1840، قدّم غيورغ فريدريش غروتفيند وهنري رولنسون إسهامات مهمة في فك رموز الكتابة المسمارية، وهي نظام كتابة استُخدم في الشرق الأدنى القديم قرابة ثلاثة آلاف عام.` },
+        { id: 18, sec: 'III', en: `During the nineteenth century, French, British, and German archaeologists excavated sites throughout Mesopotamia and transferred their discoveries to museums in Paris, London, and Berlin. Meanwhile, the Ottoman state showed increasing interest in asserting control over archaeological sites and antiquities.`, ar: `خلال القرن التاسع عشر، نقّب آثاريون فرنسيون وبريطانيون وألمان في مواقع بأنحاء بلاد الرافدين ونقلوا مكتشفاتهم إلى متاحف باريس ولندن وبرلين، وفي الوقت نفسه أبدت الدولة العثمانية اهتماماً متزايداً بفرض سيطرتها على المواقع الأثرية والآثار.` },
+        { id: 19, sec: 'III', en: `In the 1840s, Paul-Émile Botta and Austen Henry Layard began excavating Assyrian sites in northern Mesopotamia. Transferring their discoveries to European museums was one of their principal objectives.`, ar: `في أربعينيات القرن التاسع عشر، بدأ بول-إميل بوتا وأوستن هنري لايارد التنقيب في المواقع الآشورية بشمال بلاد الرافدين، وكان نقل مكتشفاتهما إلى المتاحف الأوروبية أحد أهدافهما الرئيسة.` },
+        { id: 20, sec: 'III', en: `Hormuzd Rassam, a native of Mosul, participated in Layard's excavations and subsequently worked at other archaeological sites, including Babylon in southern Mesopotamia.`, ar: `شارك هرمز رسّام — وهو من أبناء الموصل — في تنقيبات لايارد، ثم عمل لاحقاً في مواقع أثرية أخرى، من بينها بابل في جنوب بلاد الرافدين.` },
+        { id: 21, sec: 'III', en: `In the 1850s, Hilmi Pasha, the Ottoman governor of Mosul, conducted excavations at Nineveh. In 1852, Victor Place confirmed the Ottoman authorities' desire to acquire antiquities for their own museums and to assert their rights over archaeological discoveries.`, ar: `في خمسينيات القرن التاسع عشر، أجرى حلمي باشا — الوالي العثماني على الموصل — تنقيبات في نينوى. وفي عام 1852، أكّد فيكتور بلاس رغبة السلطات العثمانية في اقتناء الآثار لمتاحفها الخاصة وتأكيد حقوقها في المكتشفات الأثرية.` },
+        { id: 22, sec: 'III', en: `In the 1870s, Ernest de Sarzec began excavating at Girsu (Telloh) secretly in order to avoid his rival Hormuzd Rassam, who held an Ottoman imperial decree (firman) authorising him to conduct excavations.`, ar: `في سبعينيات القرن التاسع عشر، بدأ إرنست دي سارزيك التنقيب سرّاً في جيرسو (تلوّ) لتجنّب منافسه هرمز رسّام الذي كان يحمل مرسوماً سلطانياً عثمانياً (فرماناً) يأذن له بإجراء التنقيبات.` },
+        { id: 23, sec: 'III', en: `Towards the end of the nineteenth century, Robert Koldewey began systematic scientific excavations at Babylon, with particular attention to documenting building phases and architectural plans.`, ar: `قرب نهاية القرن التاسع عشر، بدأ روبرت كولديوي تنقيبات علمية منهجية في بابل، مع اهتمام خاص بتوثيق مراحل البناء والمخططات المعمارية.` },
+        { id: 24, sec: 'III', en: `In 1884, Osman Hamdi Bey conducted a survey and documentation of the royal necropolis at Mount Nemrut. He also supervised excavations at Sidon, where the Alexander Sarcophagus was discovered. In 1889, Hermann V. Hilprecht began working at Nippur.`, ar: `في عام 1884، أجرى عثمان حمدي بيك مسحاً وتوثيقاً للمقبرة الملكية في جبل نمرود، كما أشرف على التنقيبات في صيدا حيث اكتُشف تابوت الإسكندر. وفي عام 1889، بدأ هيرمان هيلبريخت العمل في نيبور (نفر).` },
+        { id: 25, sec: 'IV', en: `In 1839, William Henry Fox Talbot in England and Jacques-Louis-Mandé Daguerre in France announced their photographic processes for producing images.`, ar: `في عام 1839، أعلن ويليام هنري فوكس تالبوت في إنكلترا وجاك-لويس-مانديه داجير في فرنسا عن طرقهما الفوتوغرافية لإنتاج الصور.` },
+        { id: 26, sec: 'IV', en: `Photography developed alongside scientific archaeology and became an important tool for archaeological documentation. However, it did not replace drawings, prints, and architectural plans; rather, it complemented these methods.`, ar: `تطوّر التصوير الفوتوغرافي جنباً إلى جنب مع علم الآثار العلمي وأصبح أداة مهمة للتوثيق الأثري، غير أنه لم يحلّ محل الرسوم والمطبوعات والمخططات المعمارية، بل كان مكمّلاً لها.` },
+        { id: 27, sec: 'IV', en: `Photographers transported their equipment and chemical materials to excavation sites, where they carried out the processes of developing and producing photographs on location.`, ar: `نقل المصوّرون معداتهم وموادهم الكيميائية إلى مواقع التنقيب، حيث كانوا يقومون بعمليات تحميض الصور وإنتاجها في الموقع نفسه.` },
+        { id: 28, sec: 'IV', en: `Among the early photographers were Antoine Sevruguin, who photographed antiquities in Iran; Gertrude Bell, who left an important photographic record of Mesopotamia; and John Henry Haynes, who photographed the Nippur expedition between 1888 and 1890.`, ar: `من أوائل المصوّرين: أنطوان سيفروغين الذي صوّر الآثار في إيران، وغيرترود بيل التي تركت سجلاً فوتوغرافياً مهماً لبلاد الرافدين، وجون هنري هاينز الذي صوّر بعثة نيبور (نفر) بين عامي 1888 و1890.` },
+        { id: 29, sec: 'IV', en: `Early photographs documented archaeological discoveries and also revealed excavation methods and the human effort involved in archaeological fieldwork.`, ar: `وثّقت الصور الفوتوغرافية المبكرة المكتشفات الأثرية، كما كشفت عن أساليب التنقيب والجهد البشري المبذول في العمل الميداني الأثري.` }
+      ];
+
+      const HIGHLIGHT_TERMS = [
+        'Nineveh', 'Babylon', 'Babylonia', 'Assyria', 'Herodotus', 'The Histories',
+        'Ibn Hawqal', 'Ibn Jubayr', 'Abu al-Fida', 'al-Masudi', 'al-Muqaddasi',
+        'Benjamin of Tudela', "Nebuchadnezzar's palace", 'Pietro della Valle',
+        'Carsten Niebuhr', '"Ninua"', '"Land of Babylon"', 'Jean Otter',
+        'Pieter Bruegel the Elder', 'The Tower of Babel', 'Great Mosque of Samarra',
+        'ziggurats', 'Hegel', 'Herder', 'cradles of civilisation', 'Eugène Delacroix',
+        'The Death of Sardanapalus', 'Lord Byron', 'Sardanapalus', 'John Martin',
+        'The Fall of Babylon', 'British East India Company', 'Basra', 'Baghdad',
+        'Claudius James Rich', 'Memoir on the Ruins of Babylon', 'Second Memoir on Babylon',
+        'Georg Friedrich Grotefend', 'Henry Rawlinson', 'cuneiform writing',
+        'Paul-Émile Botta', 'Austen Henry Layard', 'Hormuzd Rassam', 'Hilmi Pasha',
+        'Victor Place', 'Ernest de Sarzec', 'Girsu (Telloh)', 'firman',
+        'Robert Koldewey', 'Osman Hamdi Bey', 'Mount Nemrut', 'Sidon',
+        'Alexander Sarcophagus', 'Hermann V. Hilprecht', 'Nippur',
+        'William Henry Fox Talbot', 'Jacques-Louis-Mandé Daguerre',
+        'Antoine Sevruguin', 'Gertrude Bell', 'John Henry Haynes'
+      ];
+
+      const CHEAT_ITEMS = [
+        '5th century BC: المؤرخ الإغريقي Herodotus (كتاب The Histories).',
+        '9th century AD: بناء مئذنة الجامع الكبير في سامراء (تصميم عباسي مستلهم من الزقورات).',
+        '10th century AD: ابن حوقل (Ibn Hawqal) يزور بابل ويكتب عنها.',
+        '10th–14th c.: ابن جبير، أبو الفداء، المسعودي، المقدسي يصفون نينوى وبابل.',
+        '12th century: الرحالة الإسباني Benjamin of Tudela (أطلال قصر نبوخذنصر).',
+        '1563: لوحة The Tower of Babel لـ Pieter Bruegel the Elder.',
+        '17th century: Pietro della Valle ودهشة الرحالة الأوروبيين من بقاء الأسماء القديمة.',
+        '1748: الباحث الفرنسي في العربية Jean Otter يكتب عن الموصل ونينوى.',
+        '1763 / 1798: مكاتب شركة الهند الشرقية البريطانية في البصرة (1763) وبغداد (1798).',
+        '1765: Carsten Niebuhr يحدد نينوى ("Ninua") و"Land of Babylon".',
+        '1818: Claudius James Rich ينشر Second Memoir on Babylon.',
+        '1819: John Martin يرسم The Fall of Babylon.',
+        '1821 / 1827: مسرحية بايرون Sardanapalus (1821) ولوحة ديلاكروا (1827).',
+        '1839: إعلان التصوير الفوتوغرافي: Talbot (إنكلترا) وDaguerre (فرنسا).',
+        'By 1840: Grotefend وRawlinson يفكان رموز المسمارية (~3000 سنة).',
+        '1840s: Botta وLayard ينقّبان في المواقع الآشورية بشمال بلاد الرافدين.',
+        '1850s / 1852: حلمي باشا (والي الموصل) ينقب بنينوى، وVictor Place يؤكد رغبة العثمانيين بالمتاحف (1852).',
+        '1870s: Ernest de Sarzec ينقب سرّاً في Girsu (Telloh) لتجنب Hormuzd Rassam (صاحب الفرمان).',
+        '1884 / 1889: Osman Hamdi Bey في جبل نمرود (1884) وصيدا (تابوت الإسكندر)، وHilprecht في نيبور (1889).',
+        '1888–1890: John Henry Haynes يصوّر بعثة نيبور (Nippur).',
+        'Hegel & Herder: مفكران ألمانيان عدّا بلاد الرافدين أحد مهود الحضارة، ورأى هيغل أن الرمز (symbol) بداية الفن.',
+        'Hormuzd Rassam: من أبناء الموصل، عمل مع لايارد ثم في بابل، وحمل فرماناً عثمانياً.',
+        'Robert Koldewey: تنقيبات علمية منهجية في بابل (نهاية القرن 19) لتوثيق مراحل البناء والمخططات المعمارية.',
+        'المصوّرون الأوائل: Antoine Sevruguin (إيران)، Gertrude Bell (بلاد الرافدين)، John Henry Haynes (بعثة نيبور).'
+      ];
+
+      const HARD_WORD_CHIPS = [
+        'Mesopotamia', 'Nineveh', 'Babylonia', 'Assyria', 'Herodotus', 'Ibn Hawqal',
+        'Ibn Jubayr', 'Abu al-Fida', 'al-Masudi', 'al-Muqaddasi', 'Benjamin of Tudela',
+        'Nebuchadnezzar', 'Pietro della Valle', 'Carsten Niebuhr', 'Ninua', 'Jean Otter',
+        'Pieter Bruegel', 'Samarra', 'ziggurats', 'Hegel', 'Herder', 'civilisation',
+        'Eugène Delacroix', 'Sardanapalus', 'Lord Byron', 'Claudius James Rich',
+        'Grotefend', 'Henry Rawlinson', 'cuneiform', 'Paul-Émile Botta',
+        'Austen Henry Layard', 'Hormuzd Rassam', 'Hilmi Pasha', 'Victor Place',
+        'Ernest de Sarzec', 'Girsu', 'Telloh', 'firman', 'Robert Koldewey',
+        'Osman Hamdi Bey', 'Mount Nemrut', 'Sidon', 'Alexander Sarcophagus',
+        'Hermann V. Hilprecht', 'Nippur', 'Talbot', 'Daguerre', 'Antoine Sevruguin',
+        'Gertrude Bell', 'John Henry Haynes'
+      ];
+
+      const MCQS = [
+        // --- SECTION I (15) ---
+        { id: 1, sec: 'I', qEn: 'Before the arrival of European explorers, what was the status of Nineveh and Babylon among local inhabitants?', qAr: 'قبل وصول المستكشفين الأوروبيين، كيف كانت حالة نينوى وبابل لدى السكان المحليين؟', opts: ['They were known and familiar, and many cities retained their ancient names', 'They were completely forgotten until the 19th century', 'Only Babylon was known while Nineveh was lost', 'They were known solely through Greek myths'], optsAr: ['كانتا معروفتين ومألوفتين واحتفظت مدن كثيرة بأسمائها القديمة', 'كانتا منسيتين تماماً حتى القرن التاسع عشر', 'بابل وحدها كانت معروفة بينما فُقدت نينوى', 'كانتا معروفتين فقط عبر الأساطير الإغريقية'], ans: 0, expAr: 'تذكر الملزمة أن نينوى وبابل لم تكونا مجهولتين لدى السكان المحليين، وأن مدناً كثيرة احتفظت بأسمائها القديمة.' },
+        { id: 2, sec: 'I', qEn: 'Which Greek historian of the fifth century BC described the monuments of Babylon and Babylonia?', qAr: 'أي مؤرخ إغريقي من القرن الخامس قبل الميلاد وصف آثار بابل وبلاد بابل؟', opts: ['Herodotus', 'Pietro della Valle', 'Carsten Niebuhr', 'Hegel'], optsAr: ['هيرودوت', 'بييترو ديلا فاليه', 'كارستن نيبور', 'هيغل'], ans: 0, expAr: 'المؤرخ الإغريقي هيرودوت (القرن الخامس ق.م) وصف آثار بابل وبلاد بابل.' },
+        { id: 3, sec: 'I', qEn: 'In which work did Herodotus describe the monuments of Babylon and Babylonia?', qAr: 'في أي كتاب وصف هيرودوت آثار بابل وبلاد بابل؟', opts: ['The Histories', 'Memoir on the Ruins of Babylon', 'Sardanapalus', 'The Fall of Babylon'], optsAr: ['التواريخ (The Histories)', 'مذكرة عن أطلال بابل', 'سردنابالوس', 'سقوط بابل'], ans: 0, expAr: 'وصف هيرودوت آثار بابل في عمله «The Histories» (التواريخ).' },
+        { id: 4, sec: 'I', qEn: 'Besides Herodotus, what did earlier Greek writers discuss?', qAr: 'إلى جانب هيرودوت، ماذا تناول الكتّاب الإغريق الأقدم منه؟', opts: ['The history of Babylon and Assyria', 'The excavations of Nippur', 'The minaret of Samarra', 'The decipherment of cuneiform'], optsAr: ['تاريخ بابل وآشور', 'تنقيبات نيبور', 'مئذنة سامراء', 'فك رموز الكتابة المسمارية'], ans: 0, expAr: 'تناول كتّاب إغريق أقدم من هيرودوت تاريخ بابل وآشور.' },
+        { id: 5, sec: 'I', qEn: 'In which century AD did Ibn Hawqal visit Babylon and write about it?', qAr: 'في أي قرن ميلادي زار ابن حوقل بابل وكتب عنها؟', opts: ['Tenth century AD', 'Twelfth century AD', 'Seventeenth century AD', 'Ninth century AD'], optsAr: ['القرن العاشر الميلادي', 'القرن الثاني عشر الميلادي', 'القرن السابع عشر الميلادي', 'القرن التاسع الميلادي'], ans: 0, expAr: 'زار ابن حوقل بابل وكتب عنها في القرن العاشر الميلادي.' },
+        { id: 6, sec: 'I', qEn: 'Which group of scholars described the sites of Nineveh and Babylon between the tenth and fourteenth centuries?', qAr: 'أي مجموعة من العلماء وصفت موقعَي نينوى وبابل بين القرنين العاشر والرابع عشر؟', opts: ['Ibn Jubayr, Abu al-Fida, al-Masudi, and al-Muqaddasi', 'Hegel, Herder, Delacroix, and Martin', 'Botta, Layard, Rassam, and Koldewey', 'Talbot, Daguerre, Bell, and Haynes'], optsAr: ['ابن جبير، أبو الفداء، المسعودي، والمقدسي', 'هيغل، هيردر، ديلاكروا، ومارتن', 'بوتا، لايارد، رسّام، وكولديوي', 'تالبوت، داجير، بيل، وهاينز'], ans: 0, expAr: 'بين القرنين العاشر والرابع عشر، وصف ابن جبير وأبو الفداء والمسعودي والمقدسي موقعَي نينوى وبابل.' },
+        { id: 7, sec: 'I', qEn: 'Who was Benjamin of Tudela?', qAr: 'من هو بنيامين التطيلي؟', opts: ['A Spanish traveller who visited Babylon in the twelfth century', 'A French scholar of Arabic in 1748', 'An Ottoman governor of Mosul', 'A German thinker of the nineteenth century'], optsAr: ['رحالة إسباني زار بابل في القرن الثاني عشر', 'باحث فرنسي في اللغة العربية عام 1748', 'والي عثماني على الموصل', 'مفكر ألماني في القرن التاسع عشر'], ans: 0, expAr: 'بنيامين التطيلي رحالة إسباني زار بابل في القرن الثاني عشر الميلادي.' },
+        { id: 8, sec: 'I', qEn: 'What did Benjamin of Tudela report was still visible when he visited Babylon?', qAr: 'ماذا ذكر بنيامين التطيلي أنه كان لا يزال ظاهراً عند زيارته لبابل؟', opts: ["The ruins of Nebuchadnezzar's palace", 'The Alexander Sarcophagus', 'The royal necropolis at Mount Nemrut', 'The offices of the East India Company'], optsAr: ['أطلال قصر نبوخذنصر', 'تابوت الإسكندر', 'المقبرة الملكية في جبل نمرود', 'مكاتب شركة الهند الشرقية'], ans: 0, expAr: 'ذكر بنيامين التطيلي أن أطلال قصر نبوخذنصر كانت لا تزال ظاهرة.' },
+        { id: 9, sec: 'I', qEn: 'In which century did Pietro della Valle travel and express astonishment at the continued use of ancient place names?', qAr: 'في أي قرن سافر بييترو ديلا فاليه وعبّر عن دهشته من استمرار أسماء الأماكن القديمة؟', opts: ['Seventeenth century', 'Twelfth century', 'Nineteenth century', 'Fourteenth century'], optsAr: ['القرن السابع عشر', 'القرن الثاني عشر', 'القرن التاسع عشر', 'القرن الرابع عشر'], ans: 0, expAr: 'في القرن السابع عشر عبّر بييترو ديلا فاليه ورحالة أوروبيون آخرون عن دهشتهم من ذلك.' },
+        { id: 10, sec: 'I', qEn: 'In what year did Carsten Niebuhr identify the location of Nineveh based on local information?', qAr: 'في أي عام حدّد كارستن نيبور موقع نينوى بناءً على معلومات السكان المحليين؟', opts: ['1765', '1748', '1763', '1798'], optsAr: ['1765', '1748', '1763', '1798'], ans: 0, expAr: 'حدّد كارستن نيبور موقع نينوى عام 1765.' },
+        { id: 11, sec: 'I', qEn: 'What name did local inhabitants use for Nineveh when informing Carsten Niebuhr in 1765?', qAr: 'ما الاسم الذي أطلقه السكان المحليون على نينوى عندما أخبروا كارستن نيبور عام 1765؟', opts: ['Ninua', 'Telloh', 'Sidon', 'Girsu'], optsAr: ['نينوا (Ninua)', 'تلوّ (Telloh)', 'صيدا (Sidon)', 'جيرسو (Girsu)'], ans: 0, expAr: 'أشار السكان المحليون إلى نينوى باسم "Ninua".' },
+        { id: 12, sec: 'I', qEn: 'According to Carsten Niebuhr, what was the surrounding region of Babylon known as?', qAr: 'وفقاً لكارستن نيبور، بماذا كانت تُعرف المنطقة المحيطة ببابل؟', opts: ['Land of Babylon', 'Cradle of Civilisation', 'Northern Mesopotamia', 'Ancient Near East'], optsAr: ['أرض بابل (Land of Babylon)', 'مهد الحضارة', 'شمال بلاد الرافدين', 'الشرق الأدنى القديم'], ans: 0, expAr: 'لاحظ نيبور أن المنطقة المحيطة ببابل كانت تُعرف باسم "Land of Babylon".' },
+        { id: 13, sec: 'I', qEn: 'Who was Jean Otter, and when did he write about Mosul and Nineveh?', qAr: 'من هو جان أوتر، ومتى كتب عن الموصل ونينوى؟', opts: ['A French scholar of Arabic who wrote in 1748', 'A British diplomat who wrote in 1818', 'A Spanish traveller who wrote in the 12th century', 'A German archaeologist who wrote in 1889'], optsAr: ['باحث فرنسي في اللغة العربية كتب عام 1748', 'دبلوماسي بريطاني كتب عام 1818', 'رحالة إسباني كتب في القرن الثاني عشر', 'آثاري ألماني كتب عام 1889'], ans: 0, expAr: 'جان أوتر باحث فرنسي في اللغة العربية كتب عن الموصل ونينوى عام 1748.' },
+        { id: 14, sec: 'I', qEn: 'Which sources did Jean Otter draw upon when writing about Mosul and Nineveh?', qAr: 'على أي مصادر اعتمد جان أوتر عند كتابته عن الموصل ونينوى؟', opts: ['The accounts of Arab geographers', 'Excavation reports by Layard', 'Photographs by Gertrude Bell', 'Biblical paintings by John Martin'], optsAr: ['روايات الجغرافيين العرب', 'تقارير تنقيبات لايارد', 'صور غيرترود بيل', 'لوحات جون مارتن التوراتية'], ans: 0, expAr: 'اعتمد جان أوتر على روايات الجغرافيين العرب.' },
+        { id: 15, sec: 'I', qEn: 'What is the main conclusion of Section I regarding our knowledge of Mesopotamian history?', qAr: 'ما هو الاستنتاج الرئيس للقسم الأول حول معرفتنا بتاريخ بلاد الرافدين؟', opts: ['It developed through interaction between Arabic/Persian scholarship and later European studies', 'It began only after European archaeological excavations', 'It relied exclusively on Greek historians', 'It was preserved only in European museums'], optsAr: ['تطورت عبر تفاعل بين الدراسات العربية والفارسية والدراسات الأوروبية اللاحقة', 'بدأت فقط بعد التنقيبات الأثرية الأوروبية', 'اعتمدت حصراً على المؤرخين الإغريق', 'حُفظت فقط في المتاحف الأوروبية'], ans: 0, expAr: 'تطورت معرفتنا عبر تفاعل بين الدراسات العربية والفارسية والدراسات الأوروبية اللاحقة، ولم تكن الاستكشافات الأوروبية بداية وعي المنطقة بماضيها.' },
+
+        // --- SECTION II (15) ---
+        { id: 16, sec: 'II', qEn: 'Before the nineteenth century, what was much of the Western perception of Mesopotamian history based on?', qAr: 'قبل القرن التاسع عشر، على ماذا كان يقوم جانب كبير من التصوّر الغربي لتاريخ بلاد الرافدين؟', opts: ['Mythical narratives and biblical accounts', 'Systematic scientific excavations', 'Early archaeological photographs', 'Cuneiform inscriptions'], optsAr: ['الروايات الأسطورية والقصص التوراتية', 'التنقيبات العلمية المنهجية', 'الصور الأثرية المبكرة', 'النقوش المسمارية'], ans: 0, expAr: 'قبل القرن التاسع عشر، كان التصور الغربي قائماً على الروايات الأسطورية والقصص التوراتية.' },
+        { id: 17, sec: 'II', qEn: 'Who painted The Tower of Babel in 1563?', qAr: 'من رسم لوحة «برج بابل» عام 1563؟', opts: ['Pieter Bruegel the Elder', 'Eugène Delacroix', 'John Martin', 'Osman Hamdi Bey'], optsAr: ['بيتر بروغل الأكبر', 'أوجين ديلاكروا', 'جون مارتن', 'عثمان حمدي بيك'], ans: 0, expAr: 'رسم بيتر بروغل الأكبر لوحة The Tower of Babel عام 1563.' },
+        { id: 18, sec: 'II', qEn: "In what year was Pieter Bruegel the Elder's painting The Tower of Babel created?", qAr: 'في أي عام رُسمت لوحة «برج بابل» لبيتر بروغل الأكبر؟', opts: ['1563', '1819', '1827', '1765'], optsAr: ['1563', '1819', '1827', '1765'], ans: 0, expAr: 'رُسمت لوحة برج بابل عام 1563.' },
+        { id: 19, sec: 'II', qEn: "How did Bruegel's The Tower of Babel depict Babylon?", qAr: 'كيف قدّمت لوحة برج بابل لبيتر بروغل مدينة بابل؟', opts: ['As a massive spiral-shaped tower symbolizing human ambition, arrogance, and potential collapse', "As an accurate archaeological map of Nebuchadnezzar's palace", 'As a Roman temple surrounded by Indian statues', 'As a peaceful agricultural village'], optsAr: ['برج حلزوني ضخم يرمز للطموح والغرور البشري والانهيار المحتمل', 'خريطة أثرية دقيقة لقصر نبوخذنصر', 'معبد روماني محاط بتماثيل هندية', 'قرية زراعية هادئة'], ans: 0, expAr: 'صوّرت برجاً حلزونياً ضخماً يرمز للطموح والغرور البشري والانهيار الذي قد يعقبه.' },
+        { id: 20, sec: 'II', qEn: 'Which monument may have influenced some European representations of the Tower of Babel?', qAr: 'أي معلم ربما أثّر في بعض التصويرات الأوروبية لبرج بابل؟', opts: ['The minaret of the Great Mosque of Samarra', 'The royal necropolis at Mount Nemrut', 'The ruins of Girsu (Telloh)', 'The Alexander Sarcophagus'], optsAr: ['مئذنة الجامع الكبير في سامراء', 'المقبرة الملكية في جبل نمرود', 'أطلال جيرسو (تلوّ)', 'تابوت الإسكندر'], ans: 0, expAr: 'ربما تأثرت بعض التصويرات الأوروبية لبرج بابل بمئذنة الجامع الكبير في سامراء.' },
+        { id: 21, sec: 'II', qEn: 'When was the minaret of the Great Mosque of Samarra built?', qAr: 'متى بُنيت مئذنة الجامع الكبير في سامراء؟', opts: ['Ninth century AD', 'Fifth century BC', 'Twelfth century AD', 'Seventeenth century AD'], optsAr: ['القرن التاسع الميلادي', 'القرن الخامس قبل الميلاد', 'القرن الثاني عشر الميلادي', 'القرن السابع عشر الميلادي'], ans: 0, expAr: 'بُنيت مئذنة الجامع الكبير في سامراء في القرن التاسع الميلادي.' },
+        { id: 22, sec: 'II', qEn: 'From what is the Abbasid design of the Samarra minaret believed to have drawn inspiration?', qAr: 'من أين يُعتقد أن التصميم العباسي لمئذنة سامراء استلهم شكله؟', opts: ['Ancient ziggurats', 'Greek theatres', 'Roman aqueducts', 'Indian temples'], optsAr: ['الزقورات القديمة', 'المسارح الإغريقية', 'القنوات الرومانية', 'المعابد الهندية'], ans: 0, expAr: 'يُعتقد أن التصميم العباسي لمئذنة سامراء استُلهم من الزقورات القديمة.' },
+        { id: 23, sec: 'II', qEn: 'Which nineteenth-century German thinkers incorporated Mesopotamia into broader narratives of world history?', qAr: 'أي مفكرين ألمان في القرن التاسع عشر أدمجوا بلاد الرافدين في سرديات تاريخ العالم؟', opts: ['Hegel and Herder', 'Grotefend and Koldewey', 'Hilprecht and Niebuhr', 'Talbot and Daguerre'], optsAr: ['هيغل وهيردر', 'غروتفيند وكولديوي', 'هيلبريخت ونيبور', 'تالبوت وداجير'], ans: 0, expAr: 'أدمج المفكران الألمانيان هيغل وهيردر بلاد الرافدين في سرديات تاريخ العالم.' },
+        { id: 24, sec: 'II', qEn: 'How did Hegel and Herder regard Mesopotamia in world history?', qAr: 'كيف نظر هيغل وهيردر إلى بلاد الرافدين في تاريخ العالم؟', opts: ['As one of the cradles of civilisation', 'As a mythical land with no real history', 'As a colony of ancient Rome', 'As a purely modern trading hub'], optsAr: ['أحد مهود الحضارة', 'أرضاً أسطورية بلا تاريخ حقيقي', 'مستعمرة لروما القديمة', 'مركزاً تجارياً حديثاً فقط'], ans: 0, expAr: 'عدّ هيغل وهيردر بلاد الرافدين أحد مهود الحضارة (one of the cradles of civilisation).' },
+        { id: 25, sec: 'II', qEn: 'According to Hegel, what represents the beginning of art?', qAr: 'وفقاً لهيغل، ما الذي يمثّل بداية الفن؟', opts: ['The symbol', 'Photography', 'Scientific excavation', 'Architectural plans'], optsAr: ['الرمز (The symbol)', 'التصوير الفوتوغرافي', 'التنقيب العلمي', 'المخططات المعمارية'], ans: 0, expAr: 'عدّ هيغل الرمز (the symbol) يمثل بداية الفن.' },
+        { id: 26, sec: 'II', qEn: 'What did Hegel argue about Eastern art?', qAr: 'ماذا ذهب هيغل بخصوص الفن الشرقي؟', opts: ['It passed through various stages and transformations before reaching the classical form', 'It was copied directly from European Renaissance art', 'It never changed throughout history', 'It was based solely on photography'], optsAr: ['مرّ بمراحل وتحولات متعددة قبل الوصول إلى الشكل الكلاسيكي', 'نُقل مباشرة من فن النهضة الأوروبية', 'لم يتغير أبداً عبر التاريخ', 'قام على التصوير الفوتوغرافي فقط'], ans: 0, expAr: 'رأى هيغل أن الفن الشرقي مرّ بمراحل وتحولات متعددة قبل الوصول إلى الشكل الكلاسيكي.' },
+        { id: 27, sec: 'II', qEn: 'Who painted The Death of Sardanapalus in 1827?', qAr: 'من رسم لوحة «موت سردنابالوس» عام 1827؟', opts: ['Eugène Delacroix', 'John Martin', 'Pieter Bruegel the Elder', 'Lord Byron'], optsAr: ['أوجين ديلاكروا', 'جون مارتن', 'بيتر بروغل الأكبر', 'اللورد بايرون'], ans: 0, expAr: 'أوجين ديلاكروا هو رسام لوحة The Death of Sardanapalus عام 1827.' },
+        { id: 28, sec: 'II', qEn: "What was Eugène Delacroix's painting The Death of Sardanapalus (1827) based on?", qAr: 'على ماذا اعتمدت لوحة أوجين ديلاكروا «موت سردنابالوس» (1827)؟', opts: ["Classical accounts and Lord Byron's tragedy Sardanapalus (1821)", 'Accurate archaeological excavations at Nineveh', 'Drawings by Claudius James Rich', 'Photographs by Gertrude Bell'], optsAr: ['الروايات الكلاسيكية ومسرحية اللورد بايرون «سردنابالوس» (1821)', 'تنقيبات أثرية دقيقة في نينوى', 'رسوم كلوديوس جيمس ريتش', 'صور غيرترود بيل'], ans: 0, expAr: 'اعتمدت على الروايات الكلاسيكية ومسرحية اللورد بايرون المأساوية «سردنابالوس» (1821) لا على معرفة أثرية دقيقة.' },
+        { id: 29, sec: 'II', qEn: 'Which artist created The Fall of Babylon (1819) and explored the themes of the fall of Nineveh and Babylon?', qAr: 'أي فنان أبدع عمل «سقوط بابل» (1819) وتناول موضوعَي سقوط نينوى وبابل؟', opts: ['John Martin', 'Eugène Delacroix', 'Pieter Bruegel the Elder', 'Hermann V. Hilprecht'], optsAr: ['جون مارتن', 'أوجين ديلاكروا', 'بيتر بروغل الأكبر', 'هيرمان هيلبريخت'], ans: 0, expAr: 'جون مارتن تناول سقوط نينوى وبابل ومن أعماله The Fall of Babylon عام 1819.' },
+        { id: 30, sec: 'II', qEn: "Because John Martin's paintings preceded archaeological excavations, what models did his imaginative representations draw on?", qAr: 'لأن لوحات جون مارتن سبقت التنقيبات الأثرية، على أي نماذج اعتمدت تصوّراته الخيالية؟', opts: ['Roman and Indian models and earlier works of art', 'Cuneiform tablets from Nippur', 'Babylonian architectural plans by Koldewey', 'Ottoman museum records'], optsAr: ['نماذج رومانية وهندية وأعمال فنية سابقة', 'ألواح مسمارية من نيبور', 'مخططات بابل المعمارية لكولديوي', 'سجلات المتاحف العثمانية'], ans: 0, expAr: 'استندت تصوّراته الخيالية إلى نماذج رومانية وهندية وأعمال فنية سابقة.' },
+
+        // --- SECTION III (19) ---
+        { id: 31, sec: 'III', qEn: 'What was the growing European interest in Mesopotamian antiquities closely associated with?', qAr: 'بماذا ارتبط الاهتمام الأوروبي المتزايد بآثار بلاد الرافدين ارتباطاً وثيقاً؟', opts: ['The expansion of European political and economic influence in the region', 'The invention of printing in the 15th century', 'The decline of Arab geography in the 10th century', 'The discovery of Mount Nemrut in 1884'], optsAr: ['توسّع النفوذ السياسي والاقتصادي الأوروبي في المنطقة', 'اختراع الطباعة في القرن الخامس عشر', 'تراجع الجغرافيا العربية في القرن العاشر', 'اكتشاف جبل نمرود عام 1884'], ans: 0, expAr: 'ارتبط ارتباطاً وثيقاً بتوسّع النفوذ السياسي والاقتصادي الأوروبي في المنطقة.' },
+        { id: 32, sec: 'III', qEn: "In which years were the British East India Company's offices established in Basra and Baghdad?", qAr: 'في أي عامين أُنشئت مكاتب شركة الهند الشرقية البريطانية في البصرة وبغداد؟', opts: ['Basra in 1763 and Baghdad in 1798', 'Basra in 1748 and Baghdad in 1765', 'Basra in 1818 and Baghdad in 1840', 'Basra in 1839 and Baghdad in 1852'], optsAr: ['البصرة 1763 وبغداد 1798', 'البصرة 1748 وبغداد 1765', 'البصرة 1818 وبغداد 1840', 'البصرة 1839 وبغداد 1852'], ans: 0, expAr: 'أُنشئت مكاتب شركة الهند الشرقية البريطانية في البصرة عام 1763 وفي بغداد عام 1798.' },
+        { id: 33, sec: 'III', qEn: 'Who was among the first Europeans to explore Mesopotamian ruins and publish drawings of sculptures and seals?', qAr: 'من كان من أوائل الأوروبيين الذين استكشفوا أطلال بلاد الرافدين ونشروا رسوماً لمنحوتات وأختام؟', opts: ['Claudius James Rich', 'Robert Koldewey', 'Ernest de Sarzec', 'Victor Place'], optsAr: ['كلوديوس جيمس ريتش', 'روبرت كولديوي', 'إرنست دي سارزيك', 'فيكتور بلاس'], ans: 0, expAr: 'كلوديوس جيمس ريتش كان من أوائل الأوروبيين الذين استكشفوا الأطلال ونشروا رسوماً لبعض المنحوتات والأختام.' },
+        { id: 34, sec: 'III', qEn: 'Which works did Claudius James Rich publish, including one in 1818?', qAr: 'ما هي الأعمال التي نشرها كلوديوس جيمس ريتش، ومنها عمل عام 1818؟', opts: ['Memoir on the Ruins of Babylon and Second Memoir on Babylon (1818)', 'The Histories and The Fall of Babylon', 'Sardanapalus and The Tower of Babel', 'Excavations at Nineveh and Nippur'], optsAr: ['مذكرة عن أطلال بابل والمذكرة الثانية عن بابل (1818)', 'التواريخ وسقوط بابل', 'سردنابالوس وبرج بابل', 'تنقيبات نينوى ونيبور'], ans: 0, expAr: 'نشر Memoir on the Ruins of Babylon تلتها Second Memoir on Babylon عام 1818.' },
+        { id: 35, sec: 'III', qEn: 'By what year had Georg Friedrich Grotefend and Henry Rawlinson made significant contributions to deciphering cuneiform?', qAr: 'بحلول أي عام قدّم غروتفيند وهنري رولنسون إسهامات مهمة في فك رموز الكتابة المسمارية؟', opts: ['1840', '1818', '1839', '1884'], optsAr: ['1840', '1818', '1839', '1884'], ans: 0, expAr: 'بحلول عام 1840 قدّم غروتفيند ورولنسون إسهامات مهمة في فك رموز المسمارية.' },
+        { id: 36, sec: 'III', qEn: 'Approximately how long had cuneiform writing been used in the ancient Near East?', qAr: 'ما المدة التقريبية التي استُخدمت فيها الكتابة المسمارية في الشرق الأدنى القديم؟', opts: ['Approximately three thousand years', 'Approximately five hundred years', 'Approximately one thousand years', 'Approximately ten thousand years'], optsAr: ['قرابة ثلاثة آلاف عام', 'قرابة خمسمئة عام', 'قرابة ألف عام', 'قرابة عشرة آلاف عام'], ans: 0, expAr: 'استُخدمت الكتابة المسمارية في الشرق الأدنى القديم قرابة ثلاثة آلاف عام.' },
+        { id: 37, sec: 'III', qEn: 'To which European cities did nineteenth-century French, British, and German archaeologists transfer their discoveries?', qAr: 'إلى أي مدن أوروبية نقل الآثاريون الفرنسيون والبريطانيون والألمان مكتشفاتهم في القرن التاسع عشر؟', opts: ['Paris, London, and Berlin', 'Rome, Madrid, and Athens', 'Vienna, Lisbon, and Amsterdam', 'Moscow, Prague, and Stockholm'], optsAr: ['باريس ولندن وبرلين', 'روما ومدريد وأثينا', 'فيينا ولشبونة وأمستردام', 'موسكو وبراغ وستوكهولم'], ans: 0, expAr: 'نُقلت المكتشفات إلى متاحف باريس ولندن وبرلين.' },
+        { id: 38, sec: 'III', qEn: 'How did the Ottoman state respond during the nineteenth century to European excavations?', qAr: 'كيف استجابت الدولة العثمانية خلال القرن التاسع عشر للتنقيبات الأوروبية؟', opts: ['It showed increasing interest in asserting control over archaeological sites and antiquities', 'It banned all excavations permanently in 1840', 'It donated all sites to European museums', 'It showed no interest in antiquities at all'], optsAr: ['أبدت اهتماماً متزايداً بفرض سيطرتها على المواقع الأثرية والآثار', 'حظرت جميع التنقيبات نهائياً عام 1840', 'تبرعت بجميع المواقع للمتاحف الأوروبية', 'لم تُبدِ أي اهتمام بالآثار إطلاقاً'], ans: 0, expAr: 'أبدت الدولة العثمانية اهتماماً متزايداً بفرض سيطرتها على المواقع الأثرية والآثار.' },
+        { id: 39, sec: 'III', qEn: 'Which two figures began excavating Assyrian sites in northern Mesopotamia in the 1840s?', qAr: 'أي شخصيتين بدأتا التنقيب في المواقع الآشورية بشمال بلاد الرافدين في أربعينيات القرن التاسع عشر؟', opts: ['Paul-Émile Botta and Austen Henry Layard', 'Robert Koldewey and Hermann V. Hilprecht', 'Ernest de Sarzec and Victor Place', 'Georg Friedrich Grotefend and Henry Rawlinson'], optsAr: ['بول-إميل بوتا وأوستن هنري لايارد', 'روبرت كولديوي وهيرمان هيلبريخت', 'إرنست دي سارزيك وفيكتور بلاس', 'غيورغ غروتفيند وهنري رولنسون'], ans: 0, expAr: 'بدأ بول-إميل بوتا وأوستن هنري لايارد التنقيب في المواقع الآشورية بشمال بلاد الرافدين في الـ 1840s.' },
+        { id: 40, sec: 'III', qEn: 'What was one of the principal objectives of Botta and Layard in the 1840s?', qAr: 'ما أحد الأهداف الرئيسة لبوتا ولايارد في أربعينيات القرن التاسع عشر؟', opts: ['Transferring their discoveries to European museums', 'Building a local museum in Mosul', 'Developing photographs on location', 'Surveying Mount Nemrut'], optsAr: ['نقل مكتشفاتهما إلى المتاحف الأوروبية', 'بناء متحف محلي في الموصل', 'تحميض الصور في الموقع', 'مسح جبل نمرود'], ans: 0, expAr: 'كان نقل مكتشفاتهما إلى المتاحف الأوروبية أحد أهدافهما الرئيسة.' },
+        { id: 41, sec: 'III', qEn: 'Who was Hormuzd Rassam?', qAr: 'من هو هرمز رسّام؟', opts: ["A native of Mosul who participated in Layard's excavations and later worked at sites including Babylon", 'The Ottoman governor of Mosul in the 1850s', 'A French archaeologist who excavated Girsu secretly', 'A German professor who worked at Nippur in 1889'], optsAr: ['من أبناء الموصل، شارك في تنقيبات لايارد وعمل لاحقاً في مواقع منها بابل', 'الوالي العثماني على الموصل في الخمسينيات', 'آثاري فرنسي نقّب في جيرسو سرّاً', 'أستاذ ألماني عمل في نيبور عام 1889'], ans: 0, expAr: 'هرمز رسّام من أبناء الموصل، شارك في تنقيبات لايارد وعمل لاحقاً في مواقع أخرى منها بابل في جنوب بلاد الرافدين.' },
+        { id: 42, sec: 'III', qEn: 'Who conducted excavations at Nineveh in the 1850s as the Ottoman governor of Mosul?', qAr: 'من أجرى تنقيبات في نينوى في خمسينيات القرن التاسع عشر بصفته الوالي العثماني على الموصل؟', opts: ['Hilmi Pasha', 'Osman Hamdi Bey', 'Hormuzd Rassam', 'Victor Place'], optsAr: ['حلمي باشا', 'عثمان حمدي بيك', 'هرمز رسّام', 'فيكتور بلاس'], ans: 0, expAr: 'حلمي باشا، الوالي العثماني على الموصل، أجرى تنقيبات في نينوى في الـ 1850s.' },
+        { id: 43, sec: 'III', qEn: 'What did Victor Place confirm in 1852?', qAr: 'ماذا أكّد فيكتور بلاس عام 1852؟', opts: ["The Ottoman authorities' desire to acquire antiquities for their own museums and assert their rights over discoveries", 'The decipherment of cuneiform writing', 'The discovery of the Alexander Sarcophagus', 'The invention of the daguerreotype'], optsAr: ['رغبة السلطات العثمانية في اقتناء الآثار لمتاحفها وتأكيد حقوقها في المكتشفات', 'فك رموز الكتابة المسمارية', 'اكتشاف تابوت الإسكندر', 'اختراع التصوير بالداجيروتايب'], ans: 0, expAr: 'أكّد فيكتور بلاس عام 1852 رغبة السلطات العثمانية في اقتناء الآثار لمتاحفها الخاصة وتأكيد حقوقها في المكتشفات الأثرية.' },
+        { id: 44, sec: 'III', qEn: 'Where did Ernest de Sarzec begin excavating secretly in the 1870s?', qAr: 'أين بدأ إرنست دي سارزيك التنقيب سرّاً في سبعينيات القرن التاسع عشر؟', opts: ['Girsu (Telloh)', 'Nineveh', 'Nippur', 'Sidon'], optsAr: ['جيرسو (تلوّ)', 'نينوى', 'نيبور', 'صيدا'], ans: 0, expAr: 'بدأ إرنست دي سارزيك التنقيب سرّاً في جيرسو (تلوّ) في الـ 1870s.' },
+        { id: 45, sec: 'III', qEn: 'Why did Ernest de Sarzec excavate Girsu (Telloh) secretly?', qAr: 'لماذا نقّب إرنست دي سارزيك في جيرسو (تلوّ) سرّاً؟', opts: ['To avoid his rival Hormuzd Rassam, who held an Ottoman imperial decree (firman)', 'To hide his work from Robert Koldewey', 'Because the site was located inside Mount Nemrut', 'To protect photographic chemicals from sunlight'], optsAr: ['لتجنّب منافسه هرمز رسّام الذي كان يحمل مرسوماً سلطانياً عثمانياً (فرماناً)', 'لإخفاء عمله عن روبرت كولديوي', 'لأن الموقع كان داخل جبل نمرود', 'لحماية المواد الكيميائية للتصوير من الشمس'], ans: 0, expAr: 'لتجنّب منافسه هرمز رسّام الذي كان يحمل مرسوماً سلطانياً عثمانياً (فرماناً) يأذن له بالتنقيب.' },
+        { id: 46, sec: 'III', qEn: 'Who began systematic scientific excavations at Babylon towards the end of the nineteenth century?', qAr: 'من بدأ تنقيبات علمية منهجية في بابل قرب نهاية القرن التاسع عشر؟', opts: ['Robert Koldewey', 'Claudius James Rich', 'Paul-Émile Botta', 'Austen Henry Layard'], optsAr: ['روبرت كولديوي', 'كلوديوس جيمس ريتش', 'بول-إميل بوتا', 'أوستن هنري لايارد'], ans: 0, expAr: 'بدأ روبرت كولديوي تنقيبات علمية منهجية في بابل قرب نهاية القرن التاسع عشر.' },
+        { id: 47, sec: 'III', qEn: 'What did Robert Koldewey pay particular attention to documenting at Babylon?', qAr: 'بماذا اهتم روبرت كولديوي بشكل خاص عند توثيق بابل؟', opts: ['Building phases and architectural plans', 'Classical tragedies and biblical myths', 'Persian travel literature', 'Seals from northern Assyria only'], optsAr: ['مراحل البناء والمخططات المعمارية', 'المآسي الكلاسيكية والأساطير التوراتية', 'أدب الرحلات الفارسي', 'الأختام من شمال آشور فقط'], ans: 0, expAr: 'اهتم كولديوي بشكل خاص بتوثيق مراحل البناء والمخططات المعمارية.' },
+        { id: 48, sec: 'III', qEn: 'Which two major archaeological projects are attributed to Osman Hamdi Bey in the handout?', qAr: 'ما المشروعان الأثريان الكبيران المنسوبان إلى عثمان حمدي بيك في الملزمة؟', opts: ['Survey of the royal necropolis at Mount Nemrut (1884) and excavations at Sidon (Alexander Sarcophagus)', 'Excavations at Nineveh and Babylon', 'Decipherment of cuneiform and founding of Basra office', 'Nippur expedition and Girsu secret excavations'], optsAr: ['مسح المقبرة الملكية بجبل نمرود (1884) وتنقيبات صيدا (تابوت الإسكندر)', 'تنقيبات نينوى وبابل', 'فك المسمارية وتأسيس مكتب البصرة', 'بعثة نيبور وتنقيبات جيرسو السرية'], ans: 0, expAr: 'أجرى مسحاً للمقبرة الملكية في جبل نمرود عام 1884، وأشرف على تنقيبات صيدا حيث اكتُشف تابوت الإسكندر.' },
+        { id: 49, sec: 'III', qEn: 'Who began working at Nippur in 1889?', qAr: 'من بدأ العمل في نيبور (نفر) عام 1889؟', opts: ['Hermann V. Hilprecht', 'John Henry Haynes', 'Robert Koldewey', 'Hormuzd Rassam'], optsAr: ['هيرمان هيلبريخت', 'جون هنري هاينز', 'روبرت كولديوي', 'هرمز رسّام'], ans: 0, expAr: 'في عام 1889، بدأ هيرمان هيلبريخت العمل في نيبور (نفر).' },
+
+        // --- SECTION IV (11) ---
+        { id: 50, sec: 'IV', qEn: 'In what year did William Henry Fox Talbot and Jacques-Louis-Mandé Daguerre announce their photographic processes?', qAr: 'في أي عام أعلن تالبوت وداجير عن طرقهما الفوتوغرافية لإنتاج الصور؟', opts: ['1839', '1840', '1852', '1888'], optsAr: ['1839', '1840', '1852', '1888'], ans: 0, expAr: 'أعلن تالبوت في إنكلترا وداجير في فرنسا عن طرقهما الفوتوغرافية عام 1839.' },
+        { id: 51, sec: 'IV', qEn: 'Which countries were William Henry Fox Talbot and Jacques-Louis-Mandé Daguerre from, respectively?', qAr: 'من أي دولتين كان تالبوت وداجير على التوالي؟', opts: ['England and France', 'Germany and Britain', 'France and Spain', 'Ottoman Empire and Germany'], optsAr: ['إنكلترا وفرنسا', 'ألمانيا وبريطانيا', 'فرنسا وإسبانيا', 'الدولة العثمانية وألمانيا'], ans: 0, expAr: 'كان ويليام هنري فوكس تالبوت في إنكلترا وجاك-لويس-مانديه داجير في فرنسا.' },
+        { id: 52, sec: 'IV', qEn: 'Alongside which discipline did photography develop to become an important documentation tool?', qAr: 'إلى جانب أي علم تطوّر التصوير الفوتوغرافي ليصبح أداة مهمة للتوثيق؟', opts: ['Scientific archaeology', 'Biblical painting', 'German idealist philosophy', 'Ottoman diplomacy'], optsAr: ['علم الآثار العلمي', 'الرسم التوراتي', 'الفلسفة المثالية الألمانية', 'الدبلوماسية العثمانية'], ans: 0, expAr: 'تطوّر التصوير الفوتوغرافي جنباً إلى جنب مع علم الآثار العلمي.' },
+        { id: 53, sec: 'IV', qEn: 'Did photography replace drawings, prints, and architectural plans in archaeology?', qAr: 'هل حلّ التصوير الفوتوغرافي محل الرسوم والمطبوعات والمخططات المعمارية في علم الآثار؟', opts: ['No; it did not replace them, rather it complemented these methods', 'Yes; it completely replaced all drawings immediately', 'Yes; only architectural plans were kept', 'No; photography was never used in archaeology'], optsAr: ['لا؛ لم يحلّ محلها بل كان مكمّلاً لها', 'نعم؛ استبدل جميع الرسوم فوراً', 'نعم؛ أُبقيت المخططات المعمارية فقط', 'لا؛ لم يُستخدم التصوير في علم الآثار أبداً'], ans: 0, expAr: 'لم يحلّ التصوير الفوتوغرافي محل الرسوم والمطبوعات والمخططات المعمارية، بل كان مكمّلاً لها.' },
+        { id: 54, sec: 'IV', qEn: 'What did early archaeological photographers transport to excavation sites?', qAr: 'ماذا كان المصوّرون الأثريون الأوائل ينقلون إلى مواقع التنقيب؟', opts: ['Their equipment and chemical materials', 'Sculptures and seals from Paris', 'Ottoman imperial decrees (firmans)', 'Printed books of Herodotus'], optsAr: ['معداتهم وموادهم الكيميائية', 'منحوتات وأختاماً من باريس', 'فرمانات سلطانية عثمانية', 'كتباً مطبوعة لهيرودوت'], ans: 0, expAr: 'نقل المصوّرون معداتهم وموادهم الكيميائية إلى مواقع التنقيب.' },
+        { id: 55, sec: 'IV', qEn: 'Where did early archaeological photographers carry out the processes of developing and producing photographs?', qAr: 'أين كان المصوّرون الأثريون الأوائل يقومون بعمليات تحميض الصور وإنتاجها؟', opts: ['On location at the excavation sites', 'Only after returning to museums in Paris and London', 'Inside the British East India Company offices in Basra', 'At universities in Germany'], optsAr: ['في الموقع نفسه (مواقع التنقيب)', 'فقط بعد العودة إلى متاحف باريس ولندن', 'داخل مكاتب شركة الهند الشرقية بالبصرة', 'في الجامعات الألمانية'], ans: 0, expAr: 'قاموا بعمليات تحميض الصور وإنتاجها في الموقع نفسه (on location).' },
+        { id: 56, sec: 'IV', qEn: 'Which early photographer photographed antiquities in Iran?', qAr: 'أي مصوّر مبكّر صوّر الآثار في إيران؟', opts: ['Antoine Sevruguin', 'John Henry Haynes', 'Gertrude Bell', 'William Henry Fox Talbot'], optsAr: ['أنطوان سيفروغين', 'جون هنري هاينز', 'غيرترود بيل', 'ويليام هنري فوكس تالبوت'], ans: 0, expAr: 'أنطوان سيفروغين هو المصوّر الذي صوّر الآثار في إيران.' },
+        { id: 57, sec: 'IV', qEn: 'Who left an important photographic record of Mesopotamia?', qAr: 'من التي تركت سجلاً فوتوغرافياً مهماً لبلاد الرافدين؟', opts: ['Gertrude Bell', 'Antoine Sevruguin', 'Jacques-Louis-Mandé Daguerre', 'Victor Place'], optsAr: ['غيرترود بيل', 'أنطوان سيفروغين', 'جاك-لويس-مانديه داجير', 'فيكتور بلاس'], ans: 0, expAr: 'تركت غيرترود بيل سجلاً فوتوغرافياً مهماً لبلاد الرافدين.' },
+        { id: 58, sec: 'IV', qEn: 'Which archaeological expedition did John Henry Haynes photograph?', qAr: 'أي بعثة أثرية صوّرها جون هنري هاينز؟', opts: ['The Nippur expedition', 'The Nineveh expedition', 'The Sidon expedition', 'The Girsu expedition'], optsAr: ['بعثة نيبور (نفر)', 'بعثة نينوى', 'بعثة صيدا', 'بعثة جيرسو'], ans: 0, expAr: 'صوّر جون هنري هاينز بعثة نيبور (نفر).' },
+        { id: 59, sec: 'IV', qEn: 'During which years did John Henry Haynes photograph the Nippur expedition?', qAr: 'خلال أي سنوات صوّر جون هنري هاينز بعثة نيبور (نفر)؟', opts: ['Between 1888 and 1890', 'Between 1839 and 1840', 'Between 1850 and 1852', 'Between 1763 and 1798'], optsAr: ['بين 1888 و1890', 'بين 1839 و1840', 'بين 1850 و1852', 'بين 1763 و1798'], ans: 0, expAr: 'صوّر جون هنري هاينز بعثة نيبور بين عامي 1888 و1890.' },
+        { id: 60, sec: 'IV', qEn: 'Besides documenting archaeological discoveries, what else did early photographs reveal?', qAr: 'إلى جانب توثيق المكتشفات الأثرية، ماذا كشفت الصور الفوتوغرافية المبكرة أيضاً؟', opts: ['Excavation methods and the human effort involved in archaeological fieldwork', 'Only the political treaties of European powers', 'The exact pronunciation of cuneiform signs', 'Biblical stories about the Tower of Babel'], optsAr: ['أساليب التنقيب والجهد البشري في العمل الميداني الأثري', 'المعاهدات السياسية للقوى الأوروبية فقط', 'النطق الدقيق للعلامات المسمارية', 'القصص التوراتية حول برج بابل'], ans: 0, expAr: 'كشفت الصور المبكرة أيضاً عن أساليب التنقيب والجهد البشري المبذول في العمل الميداني الأثري.' }
+      ];
+
+      /* =========================================
+         3. APPLICATION STATE
+         ========================================= */
+      const saved = SafeStorage.get();
+      const state = {
+        theme: saved.theme === 'dark' ? 'dark' : 'light',
+        display: saved.display === 'en' ? 'en' : 'both',
+        highlight: Boolean(saved.highlight),
+        speed: [0.5, 0.75, 1].includes(Number(saved.speed)) ? Number(saved.speed) : 1,
+        readIds: Array.isArray(saved.readIds) ? saved.readIds : [],
+        wrongIds: Array.isArray(saved.wrongIds) ? saved.wrongIds : [],
+        secFilter: 'ALL',
+        search: '',
+        tapWordMode: false // Always starts OFF on reload for smooth reading/scrolling
+      };
+
+      const audio = {
+        active: false,
+        paused: false,
+        itemId: null,
+        speechRunId: 0,
+        fetchRunId: 0,
+        utterance: null
+      };
+
+      const wordState = {
+        text: '',
+        runId: 0,
+        activeEl: null,
+        activeChip: null
+      };
+
+      const exam = {
+        questions: [],
+        idx: 0,
+        answers: {},
+        instant: true,
+        showAr: true
+      };
+
+      function persistState() {
+        SafeStorage.set({
+          theme: state.theme,
+          display: state.display,
+          highlight: state.highlight,
+          speed: state.speed,
+          readIds: state.readIds,
+          wrongIds: state.wrongIds
+        });
+      }
+
+      /* =========================================
+         4. DOM HELPERS & UTILITIES
+         ========================================= */
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        $('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+        $('themeLabel').textContent = theme === 'dark' ? 'فاتح' : 'داكن';
+        persistState();
+      }
+
+      /* =========================================
+         5. COUNTDOWN TIMER
+         ========================================= */
+      const EXAM_TARGET = new Date('2026-12-30T08:30:00+03:00').getTime();
+      function updateCountdown() {
+        const diff = EXAM_TARGET - Date.now();
+        if (diff <= 0) {
+          $('countdownTimer').textContent = 'حان موعد الامتحان — بالتوفيق!';
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        $('cdDays').textContent = String(days).padStart(2, '0') + 'd';
+        $('cdHours').textContent = String(hours).padStart(2, '0') + 'h';
+        $('cdMins').textContent = String(mins).padStart(2, '0') + 'm';
+        $('cdSecs').textContent = String(secs).padStart(2, '0') + 's';
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================
+         6. SMART ENGLISH VOICE SCORING (ZERO EXTERNAL API)
+         ========================================= */
+      function pickBestEnglishVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const enVoices = voices.filter(v => /^en(-|_)/i.test(v.lang));
+        if (!enVoices.length) return null;
+
+        let best = enVoices[0];
+        let bestScore = -1;
+        for (const v of enVoices) {
+          let score = 0;
+          if (/en[-_]GB/i.test(v.lang)) score += 3;
+          if (/en[-_]US/i.test(v.lang)) score += 4;
+          if (/Samantha|Daniel|Karen|Moira|Tessa|Rishi|Ava|Allison|Google US English|Google UK English/i.test(v.name)) score += 5;
+          if (/Enhanced|Premium|Natural|Neural/i.test(v.name)) score += 4;
+          if (v.localService) score += 2;
+          if (score > bestScore) {
+            bestScore = score;
+            best = v;
+          }
+        }
+        return best;
+      }
+
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = () => { pickBestEnglishVoice(); };
+      }
+
+      /* =========================================
+         7. CENTRAL SPEED SYNC
+         ========================================= */
+      function syncSpeedButtons() {
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+          const sp = Number(btn.getAttribute('data-speed'));
+          btn.classList.toggle('active', sp === state.speed);
+        });
+      }
+
+      function setSpeed(newSpeed, sourceBar) {
+        if (![0.5, 0.75, 1].includes(newSpeed)) return;
+        state.speed = newSpeed;
+        persistState();
+        syncSpeedButtons();
+
+        if (sourceBar === 'word' && wordState.text) {
+          speakWord(wordState.text, wordState.activeEl || wordState.activeChip);
+        } else if (sourceBar === 'audio' && audio.active && audio.itemId !== null) {
+          const item = ITEMS.find(x => x.id === audio.itemId);
+          if (item) playParagraph(item);
+        }
+      }
+
+      /* =========================================
+         8. AUDIO ENGINE (MUTUALLY EXCLUSIVE BARS)
+         ========================================= */
+      function clearActiveWordHighlight() {
+        if (wordState.activeEl) {
+          wordState.activeEl.classList.remove('w-active');
+          wordState.activeEl = null;
+        }
+        if (wordState.activeChip) {
+          wordState.activeChip.classList.remove('active');
+          wordState.activeChip = null;
+        }
+        document.querySelectorAll('.w-tap.w-active').forEach(el => el.classList.remove('w-active'));
+        document.querySelectorAll('.word-chip.active').forEach(el => el.classList.remove('active'));
+      }
+
+      function updateParagraphCardPlayingUI(prevId, nextId) {
+        if (prevId !== null) {
+          const prevCard = document.querySelector(`.item-card[data-id="${prevId}"]`);
+          if (prevCard) {
+            prevCard.classList.remove('is-playing');
+            const prevBtn = prevCard.querySelector('.btn-play-item');
+            if (prevBtn) {
+              prevBtn.classList.remove('playing');
+              prevBtn.textContent = '🔊 استماع';
+            }
+          }
+        }
+        if (nextId !== null) {
+          const nextCard = document.querySelector(`.item-card[data-id="${nextId}"]`);
+          if (nextCard) {
+            nextCard.classList.add('is-playing');
+            const nextBtn = nextCard.querySelector('.btn-play-item');
+            if (nextBtn) {
+              nextBtn.classList.add('playing');
+              nextBtn.textContent = '⏸ إيقاف';
+            }
+          }
+        }
+      }
+
+      function stopAllAudioEngines() {
+        audio.speechRunId++;
+        audio.fetchRunId++;
+        const prevId = audio.itemId;
+        audio.active = false;
+        audio.paused = false;
+        audio.itemId = null;
+        audio.utterance = null;
+        updateParagraphCardPlayingUI(prevId, null);
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        $('audioBar').classList.remove('show');
+        document.body.classList.remove('audio-open');
+      }
+
+      function hideWordBar(clearSelection) {
+        wordState.runId++;
+        clearActiveWordHighlight();
+        $('wordBar').classList.remove('show');
+        document.body.classList.remove('word-open');
+        if (clearSelection && window.getSelection) {
+          try { window.getSelection().removeAllRanges(); } catch (e) {}
+        }
+      }
+
+      function playParagraph(item) {
+        // Close wordBar & clear word highlights cleanly
+        hideWordBar(false);
+
+        const prevId = audio.itemId;
+        audio.speechRunId++;
+        const runId = audio.speechRunId;
+
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        audio.active = true;
+        audio.paused = false;
+        audio.itemId = item.id;
+        updateParagraphCardPlayingUI(prevId, item.id);
+
+        $('audioBarTitle').textContent = `#${item.id} — ${SECTIONS[item.sec].en}`;
+        $('btnAudioPlayPause').textContent = '⏸ إيقاف مؤقت';
+        $('audioBar').classList.add('show');
+        document.body.classList.add('audio-open');
+        syncSpeedButtons();
+
+        if (!('speechSynthesis' in window)) return;
+        const u = new SpeechSynthesisUtterance(item.en);
+        const v = pickBestEnglishVoice();
+        u.lang = v ? v.lang : 'en-US';
+        if (v) u.voice = v;
+        u.rate = state.speed;
+        u.pitch = 1.0;
+
+        u.onend = () => {
+          if (audio.speechRunId !== runId) return;
+          stopAllAudioEngines();
+        };
+        u.onerror = () => {
+          if (audio.speechRunId !== runId) return;
+          stopAllAudioEngines();
+        };
+
+        audio.utterance = u;
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          stopAllAudioEngines();
+        }
+      }
+
+      function cleanSpokenWord(raw) {
+        return String(raw || '')
+          .replace(/^[\s"'“”‘’()[\]{},.;:!?—–-]+|[\s"'“”‘’()[\]{},.;:!?—–-]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function speakWord(rawText, sourceEl) {
+        const cleanText = cleanSpokenWord(rawText);
+        if (!cleanText || !/[A-Za-z0-9]/.test(cleanText)) return;
+
+        // 1. Stop any active paragraph audio without rebuilding #readerList
+        stopAllAudioEngines();
+
+        // 2. Clear previous word highlights and apply new one
+        clearActiveWordHighlight();
+        if (sourceEl) {
+          if (sourceEl.classList.contains('word-chip')) {
+            sourceEl.classList.add('active');
+            wordState.activeChip = sourceEl;
+          } else {
+            sourceEl.classList.add('w-active');
+            wordState.activeEl = sourceEl;
+          }
+        }
+
+        wordState.text = cleanText;
+        wordState.runId++;
+        const runId = wordState.runId;
+
+        // 3. Open compact #wordBar (mutually exclusive with #audioBar)
+        $('wordBarLabel').textContent = 'لفظ الكلمة:';
+        $('wordBarText').textContent = cleanText;
+        $('btnWordSpeak').textContent = '🔊 إعادة';
+        $('wordBar').classList.add('show');
+        document.body.classList.add('word-open');
+        syncSpeedButtons();
+
+        // 4. Speak synchronously for iOS Safari reliability
+        if (!('speechSynthesis' in window)) return;
+        const u = new SpeechSynthesisUtterance(cleanText);
+        const v = pickBestEnglishVoice();
+        u.lang = v ? v.lang : 'en-US';
+        if (v) u.voice = v;
+        u.rate = state.speed;
+        u.pitch = 1.0;
+
+        u.onend = () => {
+          if (wordState.runId !== runId) return;
+          clearActiveWordHighlight();
+        };
+        u.onerror = () => {
+          if (wordState.runId !== runId) return;
+          clearActiveWordHighlight();
+        };
+
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          clearActiveWordHighlight();
+        }
+      }
+
+      /* =========================================
+         9. HIGHLIGHTING & SAFE TREEWALKER WORD WRAPPING
+         ========================================= */
+      function formatEnglishText(text) {
+        let html = escapeHtml(text);
+        if (!state.highlight) return html;
+
+        // Sort terms by descending length so longer phrases match first
+        const sortedTerms = [...HIGHLIGHT_TERMS].sort((a, b) => b.length - a.length);
+        const termPattern = sortedTerms.map(t => escapeRegex(escapeHtml(t))).join('|');
+        if (termPattern) {
+          const reTerms = new RegExp(`\\b(${termPattern})\\b`, 'g');
+          html = html.replace(reTerms, '<span class="hl-term">$1</span>');
+        }
+
+        // Highlight dates / years & centuries cleanly outside existing tags
+        html = html.replace(/(<[^>]+>)|(\b1[5-9]\d\d(?:s)?\b|\b\d{1,2}(?:st|nd|rd|th)(?:\s*[–-]\s*\d{1,2}(?:st|nd|rd|th))?\s+century(?:\s+(?:BC|AD))?\b)/gi, (m, tag, date) => {
+          if (tag) return tag;
+          return `<span class="hl-date">${date}</span>`;
+        });
+        return html;
+      }
+
+      function wrapEnglishWords(container) {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && /[A-Za-zÀ-ÖØ-öø-ÿ]|1[5-9]\d\d/.test(node.nodeValue)) {
+            textNodes.push(node);
+          }
+        }
+
+        const tokenRe = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿ]+)*|\b1[5-9]\d\d(?:s)?\b/g;
+
+        textNodes.forEach(textNode => {
+          const val = textNode.nodeValue;
+          tokenRe.lastIndex = 0;
+          if (!tokenRe.test(val)) return;
+          tokenRe.lastIndex = 0;
+
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+          while ((match = tokenRe.exec(val)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+            }
+            const span = document.createElement('span');
+            span.className = 'w-tap';
+            span.setAttribute('role', 'button');
+            span.setAttribute('tabindex', '0');
+            span.setAttribute('data-word', match[0]);
+            span.textContent = match[0];
+            frag.appendChild(span);
+            lastIdx = tokenRe.lastIndex;
+          }
+          if (lastIdx < val.length) {
+            frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+      }
+
+      /* =========================================
+         10. READER RENDERING
+         ========================================= */
+      function updateReadProgress() {
+        $('readProgress').textContent = `المقروء: ${state.readIds.length} / ${ITEMS.length}`;
+      }
+
+      function renderReader() {
+        document.body.classList.toggle('mode-en', state.display === 'en');
+        document.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-display') === state.display);
+        });
+        $('btnHighlight').classList.toggle('active', state.highlight);
+        $('btnTapWordToggle').classList.toggle('active', state.tapWordMode);
+        $('btnTapWordToggle').textContent = state.tapWordMode ? '👆 لمس الكلمة: مفعّل' : '👆 لمس الكلمة للفظ';
+        $('btnModalTapWordToggle').classList.toggle('active', state.tapWordMode);
+        $('btnModalTapWordToggle').textContent = state.tapWordMode ? '👆 وضع لمس الكلمة: مفعّل' : '👆 وضع لمس الكلمة للفظ';
+        $('tapModeBanner').classList.toggle('show', state.tapWordMode);
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = ITEMS.filter(it => {
+          if (state.secFilter !== 'ALL' && it.sec !== state.secFilter) return false;
+          if (!q) return true;
+          return it.en.toLowerCase().includes(q) || it.ar.toLowerCase().includes(q);
+        });
+
+        const list = $('readerList');
+        list.innerHTML = '';
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state">لا توجد فقرات مطابقة لبحثك. جرّب كلمة أخرى.</div>`;
+          updateReadProgress();
+          return;
+        }
+
+        let lastSec = null;
+        filtered.forEach(it => {
+          if (it.sec !== lastSec) {
+            lastSec = it.sec;
+            const secBanner = document.createElement('div');
+            secBanner.className = 'section-banner';
+            secBanner.innerHTML = `
+              <h2 class="sec-en">${escapeHtml(SECTIONS[it.sec].en)}</h2>
+              <p class="sec-ar">${escapeHtml(SECTIONS[it.sec].ar)}</p>
+            `;
+            list.appendChild(secBanner);
+          }
+
+          const isRead = state.readIds.includes(it.id);
+          const isPlaying = audio.active && audio.itemId === it.id;
+
+          const card = document.createElement('article');
+          card.className = 'item-card' + (isRead ? ' is-read' : '') + (isPlaying ? ' is-playing' : '') + (it.isConclusion ? ' is-conclusion' : '');
+          card.setAttribute('data-id', it.id);
+
+          card.innerHTML = `
+            <div class="item-head">
+              <div class="item-badges">
+                <span class="badge-num">#${it.id}</span>
+                ${it.isConclusion ? '<span class="badge-conclusion">خلاصة</span>' : ''}
+              </div>
+              <div class="item-actions">
+                <button type="button" class="icon-btn btn-play-item ${isPlaying ? 'playing' : ''}" data-play="${it.id}">
+                  ${isPlaying ? '⏸ إيقاف' : '🔊 استماع'}
+                </button>
+                <button type="button" class="icon-btn btn-mark-read ${isRead ? 'read-done' : ''}" data-read="${it.id}">
+                  ${isRead ? '✓ مقروء' : 'تحديد كمقروء'}
+                </button>
+              </div>
+            </div>
+            <p class="en-content">${formatEnglishText(it.en)}</p>
+            <p class="ar-content">${escapeHtml(it.ar)}</p>
+          `;
+
+          if (state.tapWordMode) {
+            const enEl = card.querySelector('.en-content');
+            if (enEl) wrapEnglishWords(enEl);
+          }
+
+          list.appendChild(card);
+        });
+
+        updateReadProgress();
+      }
+
+      /* =========================================
+         11. SELECT-TO-SPEAK (DEBOUNCED selectionchange)
+         ========================================= */
+      let selTimer = null;
+      document.addEventListener('selectionchange', () => {
+        clearTimeout(selTimer);
+        selTimer = setTimeout(() => {
+          const activeEl = document.activeElement;
+          if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (!sel || sel.isCollapsed) return;
+
+          const rawText = sel.toString();
+          const normalized = rawText.replace(/\s+/g, ' ').trim();
+          if (!normalized || normalized.length > 240 || !/[A-Za-z]/.test(normalized)) return;
+
+          // Ignore selections inside floating bars or modals
+          const anchorNode = sel.anchorNode;
+          const containerEl = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
+          if (containerEl && containerEl.closest('#audioBar, #wordBar, #wordModal, #cheatModal')) return;
+
+          // Cache selected text and open compact #wordBar (never auto-speak on iOS!)
+          stopAllAudioEngines();
+          clearActiveWordHighlight();
+          wordState.text = normalized;
+          $('wordBarLabel').textContent = 'النص المحدد:';
+          $('wordBarText').textContent = normalized;
+          $('btnWordSpeak').textContent = '🔊 لفظ المحدد';
+          $('wordBar').classList.add('show');
+          document.body.classList.add('word-open');
+          syncSpeedButtons();
+        }, 220);
+      });
+
+      /* =========================================
+         12. EXAM SIMULATOR (3-STATE MCQ)
+         ========================================= */
+      function updateWrongCountBadge() {
+        $('wrongCountBadge').textContent = String(state.wrongIds.length);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startExam(customList) {
+        hideWordBar(true);
+        stopAllAudioEngines();
+
+        let pool = [];
+        if (Array.isArray(customList) && customList.length) {
+          pool = customList.slice();
+        } else {
+          const sec = $('examSection').value;
+          if (sec === 'WRONG') {
+            pool = MCQS.filter(q => state.wrongIds.includes(q.id));
+            if (!pool.length) {
+              pool = MCQS.slice();
+            }
+          } else if (sec === 'ALL') {
+            pool = MCQS.slice();
+          } else {
+            pool = MCQS.filter(q => q.sec === sec);
+          }
+
+          if ($('chkShuffle').checked) {
+            pool = shuffleArray(pool);
+          }
+
+          const countVal = $('examCount').value;
+          if (countVal !== 'ALL') {
+            pool = pool.slice(0, Number(countVal));
+          }
+        }
+
+        exam.questions = pool;
+        exam.idx = 0;
+        exam.answers = {};
+        exam.showAr = $('chkExamAr').checked;
+        exam.instant = $('chkInstantFeedback').checked;
+
+        $('examSetup').style.display = 'none';
+        $('examResults').style.display = 'none';
+        $('examActive').style.display = 'block';
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const total = exam.questions.length;
+        const q = exam.questions[exam.idx];
+        const chosen = exam.answers[q.id];
+
+        $('examCounter').textContent = `سؤال ${exam.idx + 1} / ${total}`;
+        $('examProgressFill').style.width = `${((exam.idx + 1) / total) * 100}%`;
+        $('qTextEn').textContent = `${q.id}. ${q.qEn}`;
+        $('qTextAr').textContent = q.qAr;
+        $('qTextAr').style.display = exam.showAr ? 'block' : 'none';
+
+        const optsWrap = $('qOptions');
+        optsWrap.innerHTML = '';
+
+        q.opts.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.innerHTML = `${escapeHtml(optText)}${exam.showAr ? `<span class="opt-ar">${escapeHtml(q.optsAr[i])}</span>` : ''}`;
+
+          if (chosen !== undefined) {
+            if (exam.instant) {
+              if (i === chosen && i === q.ans) btn.classList.add('selected-correct');
+              else if (i === chosen && i !== q.ans) btn.classList.add('selected-wrong');
+              else if (i === q.ans) btn.classList.add('reveal-correct');
+            } else if (i === chosen) {
+              btn.style.borderColor = 'var(--primary)';
+              btn.style.background = 'var(--primary-soft)';
+            }
+          }
+
+          btn.addEventListener('click', () => {
+            if (exam.instant && exam.answers[q.id] !== undefined) return;
+            exam.answers[q.id] = i;
+
+            if (i === q.ans) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+            } else if (!state.wrongIds.includes(q.id)) {
+              state.wrongIds.push(q.id);
+            }
+            persistState();
+            updateWrongCountBadge();
+            renderQuestion();
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        const exp = $('qExp');
+        if (exam.instant && chosen !== undefined) {
+          exp.textContent = (chosen === q.ans ? '✅ إجابة صحيحة — ' : '❌ إجابة خاطئة — ') + q.expAr;
+          exp.classList.add('show');
+        } else {
+          exp.classList.remove('show');
+        }
+
+        $('btnPrevQ').disabled = exam.idx === 0;
+        $('btnNextQ').textContent = exam.idx === total - 1 ? 'عرض النتيجة النهائية' : 'التالي';
+      }
+
+      function showExamResults() {
+        hideWordBar(true);
+        let correct = 0;
+        const wrongList = [];
+
+        exam.questions.forEach(q => {
+          const chosen = exam.answers[q.id];
+          if (chosen === q.ans) {
+            correct++;
+          } else {
+            wrongList.push({ q, chosen });
+            if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+          }
+        });
+        persistState();
+        updateWrongCountBadge();
+
+        const total = exam.questions.length;
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        $('resPercent').textContent = `${pct}%`;
+        $('resFraction').textContent = `${correct} / ${total}`;
+        $('resHeading').textContent = pct >= 85 ? 'ممتاز جداً! أحسنت' : pct >= 60 ? 'جيد، واصل المراجعة' : 'تحتاج لمراجعة إضافية';
+        $('resSub').textContent = `أجبت بشكل صحيح على ${correct} من أصل ${total} سؤال.`;
+
+        const reviewWrap = $('resReviewList');
+        reviewWrap.innerHTML = '';
+        if (wrongList.length) {
+          const h = document.createElement('h3');
+          h.textContent = `الأسئلة التي أخطأت فيها (${wrongList.length}):`;
+          h.style.marginTop = '16px';
+          reviewWrap.appendChild(h);
+
+          wrongList.forEach(({ q, chosen }) => {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            div.innerHTML = `
+              <div class="en-serif" dir="ltr" style="font-weight:700; margin-bottom:4px;">${q.id}. ${escapeHtml(q.qEn)}</div>
+              <div style="font-size:0.88rem; color:var(--err);">إجابتك: ${chosen !== undefined ? escapeHtml(q.opts[chosen]) : 'لم تُجب'}</div>
+              <div style="font-size:0.88rem; color:var(--ok); font-weight:700;">الإجابة الصحيحة: ${escapeHtml(q.opts[q.ans])}</div>
+              <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">${escapeHtml(q.expAr)}</div>
+            `;
+            reviewWrap.appendChild(div);
+          });
+        }
+
+        $('examActive').style.display = 'none';
+        $('examResults').style.display = 'block';
+      }
+
+      /* =========================================
+         13. MODALS & STATIC LISTS
+         ========================================= */
+      function populateCheatSheet() {
+        const ul = $('cheatList');
+        ul.innerHTML = CHEAT_ITEMS.map(line => `<li>${escapeHtml(line)}</li>`).join('');
+      }
+
+      function populateWordChips() {
+        const grid = $('wordChipsGrid');
+        grid.innerHTML = '';
+        HARD_WORD_CHIPS.forEach(term => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'word-chip';
+          chip.textContent = term;
+          chip.addEventListener('click', () => {
+            $('wordInput').value = term;
+            speakWord(term, chip);
+          });
+          grid.appendChild(chip);
+        });
+      }
+
+      /* =========================================
+         14. EVENT LISTENERS
+         ========================================= */
+      $('btnThemeToggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Tabs
+      $('tabBtnReader').addEventListener('click', () => {
+        $('tabBtnReader').classList.add('active');
+        $('tabBtnExam').classList.remove('active');
+        $('tabReader').classList.add('active');
+        $('tabExam').classList.remove('active');
+      });
+
+      $('tabBtnExam').addEventListener('click', () => {
+        $('tabBtnExam').classList.add('active');
+        $('tabBtnReader').classList.remove('active');
+        $('tabExam').classList.add('active');
+        $('tabReader').classList.remove('active');
+        stopAllAudioEngines();
+        updateWrongCountBadge();
+      });
+
+      // Display Mode Segmented Control
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.display = btn.getAttribute('data-display') === 'en' ? 'en' : 'both';
+          persistState();
+          renderReader();
+        });
+      });
+
+      // Highlight Toggle
+      $('btnHighlight').addEventListener('click', () => {
+        state.highlight = !state.highlight;
+        persistState();
+        renderReader();
+      });
+
+      // Tap-a-Word Mode Toggles
+      function toggleTapWordMode() {
+        state.tapWordMode = !state.tapWordMode;
+        if (!state.tapWordMode) {
+          clearActiveWordHighlight();
+        }
+        renderReader();
+      }
+      $('btnTapWordToggle').addEventListener('click', toggleTapWordMode);
+      $('btnModalTapWordToggle').addEventListener('click', toggleTapWordMode);
+      $('btnTapModeStop').addEventListener('click', () => {
+        state.tapWordMode = false;
+        clearActiveWordHighlight();
+        renderReader();
+      });
+
+      // Reader Search & Section Filters
+      $('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        $('searchClear').classList.toggle('show', Boolean(state.search));
+        renderReader();
+      });
+
+      $('searchClear').addEventListener('click', () => {
+        state.search = '';
+        $('searchInput').value = '';
+        $('searchClear').classList.remove('show');
+        renderReader();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.secFilter = chip.getAttribute('data-sec');
+          renderReader();
+        });
+      });
+
+      // Event Delegation on #readerList (play, mark-read, tap-a-word)
+      $('readerList').addEventListener('click', (e) => {
+        const wordSpan = e.target.closest('.w-tap');
+        if (wordSpan && state.tapWordMode) {
+          const w = wordSpan.getAttribute('data-word') || wordSpan.textContent;
+          speakWord(w, wordSpan);
+          return;
+        }
+
+        const playBtn = e.target.closest('.btn-play-item');
+        if (playBtn) {
+          const id = Number(playBtn.getAttribute('data-play'));
+          if (audio.active && audio.itemId === id) {
+            stopAllAudioEngines();
+          } else {
+            const item = ITEMS.find(x => x.id === id);
+            if (item) playParagraph(item);
+          }
+          return;
+        }
+
+        const readBtn = e.target.closest('.btn-mark-read');
+        if (readBtn) {
+          const id = Number(readBtn.getAttribute('data-read'));
+          if (state.readIds.includes(id)) {
+            state.readIds = state.readIds.filter(x => x !== id);
+            readBtn.classList.remove('read-done');
+            readBtn.textContent = 'تحديد كمقروء';
+            readBtn.closest('.item-card').classList.remove('is-read');
+          } else {
+            state.readIds.push(id);
+            readBtn.classList.add('read-done');
+            readBtn.textContent = '✓ مقروء';
+            readBtn.closest('.item-card').classList.add('is-read');
+          }
+          persistState();
+          updateReadProgress();
+        }
+      });
+
+      // Keyboard accessibility for .w-tap
+      $('readerList').addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('w-tap')) {
+          e.preventDefault();
+          const w = e.target.getAttribute('data-word') || e.target.textContent;
+          speakWord(w, e.target);
+        }
+      });
+
+      // Paragraph Audio Bar Controls
+      $('btnAudioPlayPause').addEventListener('click', () => {
+        if (!('speechSynthesis' in window) || !audio.active) return;
+        if (audio.paused) {
+          window.speechSynthesis.resume();
+          audio.paused = false;
+          $('btnAudioPlayPause').textContent = '⏸ إيقاف مؤقت';
+        } else {
+          window.speechSynthesis.pause();
+          audio.paused = true;
+          $('btnAudioPlayPause').textContent = '▶ متابعة';
+        }
+      });
+
+      $('btnAudioClose').addEventListener('click', stopAllAudioEngines);
+
+      // Single-Word Bar Controls (preserve selection on press)
+      $('btnWordSpeak').addEventListener('mousedown', (e) => e.preventDefault());
+      $('btnWordSpeak').addEventListener('click', () => {
+        if (wordState.text) speakWord(wordState.text, wordState.activeEl || wordState.activeChip);
+      });
+
+      $('btnWordClose').addEventListener('click', () => hideWordBar(true));
+
+      // Global Speed Buttons across #audioBar, #wordBar, #wordModal
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => {
+          if (btn.closest('#wordBar')) e.preventDefault();
+        });
+        btn.addEventListener('click', () => {
+          const sp = Number(btn.getAttribute('data-speed'));
+          const bar = btn.closest('#wordBar') ? 'word' : btn.closest('#audioBar') ? 'audio' : 'modal';
+          setSpeed(sp, bar);
+        });
+      });
+
+      // Cheat Sheet Modal
+      $('btnOpenCheat').addEventListener('click', () => $('cheatModal').classList.add('show'));
+      $('btnCloseCheat').addEventListener('click', () => $('cheatModal').classList.remove('show'));
+      $('cheatModal').addEventListener('click', (e) => {
+        if (e.target === $('cheatModal')) $('cheatModal').classList.remove('show');
+      });
+
+      // Quick Word Pronouncer Modal
+      $('btnOpenWordModal').addEventListener('click', () => {
+        $('wordModal').classList.add('show');
+        syncSpeedButtons();
+      });
+      $('btnCloseWordModal').addEventListener('click', () => $('wordModal').classList.remove('show'));
+      $('wordModal').addEventListener('click', (e) => {
+        if (e.target === $('wordModal')) $('wordModal').classList.remove('show');
+      });
+
+      $('btnModalSpeakWord').addEventListener('click', () => {
+        const val = $('wordInput').value.trim();
+        if (val) speakWord(val, null);
+      });
+
+      $('wordInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = $('wordInput').value.trim();
+          if (val) speakWord(val, null);
+        }
+      });
+
+      // Exam Controls
+      $('btnStartExam').addEventListener('click', () => startExam());
+      $('btnClearWrong').addEventListener('click', () => {
+        state.wrongIds = [];
+        persistState();
+        updateWrongCountBadge();
+      });
+      $('btnQuitExam').addEventListener('click', () => {
+        $('examActive').style.display = 'none';
+        $('examSetup').style.display = 'block';
+      });
+      $('btnPrevQ').addEventListener('click', () => {
+        if (exam.idx > 0) {
+          exam.idx--;
+          renderQuestion();
+        }
+      });
+      $('btnNextQ').addEventListener('click', () => {
+        if (exam.idx < exam.questions.length - 1) {
+          exam.idx++;
+          renderQuestion();
+        } else {
+          showExamResults();
+        }
+      });
+      $('btnRetryExam').addEventListener('click', () => startExam(exam.questions));
+      $('btnReviewWrongOnly').addEventListener('click', () => {
+        const wrongQs = MCQS.filter(q => state.wrongIds.includes(q.id));
+        startExam(wrongQs.length ? wrongQs : exam.questions);
+      });
+      $('btnBackToSetup').addEventListener('click', () => {
+        $('examResults').style.display = 'none';
+        $('examSetup').style.display = 'block';
+      });
+
+      /* =========================================
+         15. INITIALIZE
+         ========================================= */
+      applyTheme(state.theme);
+      syncSpeedButtons();
+      populateCheatSheet();
+      populateWordChips();
+      updateWrongCountBadge();
+      renderReader();
+    })();
+  </script>
+</body>
+</html>
